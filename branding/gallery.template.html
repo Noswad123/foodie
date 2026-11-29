@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Foodie — Image Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="@@ICON@@">
+  <style>
+    :root { color-scheme: light; --ink: #142c38; --gold: #f4c66a; --mint: #6ed8c3; --cream: #fff8ea; --muted: #49616a; --line: #d9ded7; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1eee7; color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #246e62; outline-offset: 5px; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding-block: 23px; border-bottom: 1px solid var(--line); }
+    .mini-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
+    .mini-brand img { width: 38px; height: 38px; }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; font-weight: 650; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero { padding-block: 50px 38px; max-width: 820px; }
+    .eyebrow { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(34px, 6vw, 62px); line-height: 1.08; letter-spacing: -.045em; }
+    .intro { margin: 20px 0 0; max-width: 650px; color: var(--muted); font-size: 18px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 7px 12px; border: 1px solid #bed5ca; border-radius: 30px; background: #e4f1e7; color: #245046; font-size: 12px; font-weight: 700; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #246e62; }
+    section { margin-block: 0 40px; scroll-margin-top: 24px; }
+    .heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    h2 { margin: 0; font-size: 23px; letter-spacing: -.025em; }
+    .heading p { margin: 0; font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    figure { margin: 0; min-width: 0; border-radius: 22px; overflow: hidden; background: #fffdf8; border: 1px solid #dce0d9; }
+    .canvas { display: grid; place-items: center; min-height: 234px; padding: 32px 20px; }
+    .light { background: var(--cream); }
+    .dark { background: #0b1d27; }
+    .canvas .wordmark { width: min(100%, 480px); height: auto; display: block; }
+    figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 17px 20px; }
+    figcaption strong { display: block; font-size: 14px; }
+    figcaption small { color: var(--muted); font-size: 12px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #bac8c5; border-radius: 10px; background: #fffdf8; font-size: 12px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .button:hover { background: #eaf3ee; border-color: #7a9e93; }
+    .button.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .button.primary:hover { background: #254553; }
+    .icon-canvas { display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; min-height: 260px; padding: 34px 20px; }
+    .icon-sample { display: grid; justify-items: center; gap: 14px; }
+    .icon-sample span { color: var(--muted); font-size: 12px; }
+    .mono-image { width: 144px; height: 144px; }
+    .note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .swatch { border: 1px solid #dce0d9; border-radius: 16px; overflow: hidden; background: #fffdf8; }
+    .swatch-color { height: 86px; }
+    .swatch-text { padding: 13px; }
+    .swatch-text strong { display: block; font-size: 12px; }
+    .swatch-text code { color: var(--muted); font-size: 12px; }
+    .midnight { background: #142c38; } .gold { background: #f4c66a; } .mint { background: #6ed8c3; } .cream { background: #fff8ea; } .outline { background: #294a54; }
+    .export-list { list-style: none; margin: 0; padding: 0; border: 1px solid #dce0d9; border-radius: 20px; overflow: hidden; background: #fffdf8; }
+    .export-list li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 17px 20px; }
+    .export-list li + li { border-top: 1px solid #e5e6df; }
+    .export-list strong { display: block; font-size: 14px; }
+    .export-list small { color: var(--muted); font-size: 12px; }
+    details { background: #fffdf8; border: 1px solid #dce0d9; border-radius: 20px; overflow: hidden; }
+    summary { padding: 18px 20px; cursor: pointer; font-weight: 750; }
+    .board { display: block; width: 100%; height: auto; border-top: 1px solid #e5e6df; }
+    footer { padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    footer p { margin: 5px 0; }
+    @media (max-width: 740px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      .hero { padding-block: 34px 28px; }
+      .grid { grid-template-columns: 1fr; }
+      .canvas { min-height: 210px; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav { gap: 16px; }
+      .icon-canvas { gap: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; }
+      nav, .button { display: none; }
+      .hero { padding-block: 24px; }
+      figure, .swatch, details { break-inside: avoid; }
+      .canvas, .swatch-color { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="mini-brand" href="#top"><img src="@@ICON@@" alt="" width="38" height="38">Foodie / image gallery</a>
+      <nav aria-label="Gallery sections"><a href="#logos">Logos</a><a href="#icons">Icons</a><a href="#palette">Palette</a><a href="#downloads">Downloads</a></nav>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <p class="eyebrow">Selected identity · Drumstick &amp; sparkles</p>
+        <h1>A little kitchen magic.</h1>
+        <p class="intro">A golden chicken drumstick with a cream-colored bone and three mint sparkles, echoing the sparkle over the “i.” View the Foodie artwork on light and dark surfaces, then download the exact image you need.</p>
+        <span class="badge">Approved design · Self-contained file · Works offline</span>
+      </div>
+
+      <section id="logos" aria-labelledby="logos-title">
+        <div class="heading"><h2 id="logos-title">The logo</h2><p>Vector artwork with custom, font-independent lettering.</p></div>
+        <div class="grid">
+          <figure>
+            <div class="canvas light"><img class="wordmark" src="@@LOGO_LIGHT@@" width="560" height="160" alt="Foodie logo with a midnight-blue wordmark on a warm cream background"></div>
+            <figcaption><div><strong>Primary / light surfaces</strong><small>Transparent SVG · 560 × 160 viewBox</small></div><a class="button" href="@@LOGO_LIGHT@@" download="foodie-logo.svg">Download SVG</a></figcaption>
+          </figure>
+          <figure>
+            <div class="canvas dark"><img class="wordmark" src="@@LOGO_DARK@@" width="560" height="160" alt="Foodie logo with a cream wordmark on a midnight-blue background"></div>
+            <figcaption><div><strong>Reversed / dark surfaces</strong><small>Transparent SVG · matching geometry</small></div><a class="button" href="@@LOGO_DARK@@" download="foodie-logo-dark.svg">Download SVG</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="icons" aria-labelledby="icons-title">
+        <div class="heading"><h2 id="icons-title">The app icon</h2><p>A recognizable drumstick silhouette, with a few sparks of magic.</p></div>
+        <div class="grid">
+          <figure>
+            <div class="icon-canvas light">
+              <div class="icon-sample"><img src="@@ICON@@" alt="Foodie app icon at 128 pixels" width="128" height="128"><span>128 px</span></div>
+              <div class="icon-sample"><img src="@@ICON@@" alt="Foodie app icon at 64 pixels" width="64" height="64"><span>64 px</span></div>
+              <div class="icon-sample"><img src="@@ICON@@" alt="Foodie app icon at 32 pixels" width="32" height="32"><span>32 px</span></div>
+              <div class="icon-sample"><img src="@@ICON@@" alt="Foodie app icon at 16 pixels" width="16" height="16"><span>16 px</span></div>
+            </div>
+            <figcaption><div><strong>Full-color icon</strong><small>Standalone square mark</small></div><a class="button" href="@@ICON@@" download="foodie-icon.svg">Download SVG</a></figcaption>
+          </figure>
+          <figure>
+            <div class="canvas light"><img class="mono-image" src="@@ICON_MONO@@" width="144" height="144" alt="Single-color Foodie chicken drumstick and sparkles without a tile background"></div>
+            <figcaption><div><strong>Monochrome icon</strong><small>Transparent · single-color artwork</small></div><a class="button" href="@@ICON_MONO@@" download="foodie-icon-mono.svg">Download SVG</a></figcaption>
+          </figure>
+        </div>
+        <p class="note">At 16 px, the smaller sparkles and breading detail soften; the drumstick and bone remain the recognition anchor. For full-size application and PWA exports, use the SVG or the 512 px PNG below.</p>
+      </section>
+
+      <section id="palette" aria-labelledby="palette-title">
+        <div class="heading"><h2 id="palette-title">The palette</h2><p>Warm food, cool magic, dark ink.</p></div>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-color midnight"></div><div class="swatch-text"><strong>Midnight</strong><code>#142C38</code></div></div>
+          <div class="swatch"><div class="swatch-color gold"></div><div class="swatch-text"><strong>Crispy gold</strong><code>#F4C66A</code></div></div>
+          <div class="swatch"><div class="swatch-color mint"></div><div class="swatch-text"><strong>Mint spark</strong><code>#6ED8C3</code></div></div>
+          <div class="swatch"><div class="swatch-color cream"></div><div class="swatch-text"><strong>Warm cream</strong><code>#FFF8EA</code></div></div>
+          <div class="swatch"><div class="swatch-color outline"></div><div class="swatch-text"><strong>Tile outline</strong><code>#294A54</code></div></div>
+        </div>
+      </section>
+
+      <section id="downloads" aria-labelledby="downloads-title">
+        <div class="heading"><h2 id="downloads-title">Image downloads</h2><p>Files are embedded here; no server or adjacent assets required.</p></div>
+        <ul class="export-list">
+          <li><div><strong>Primary logo · PNG</strong><small>1120 × 320 · transparent</small></div><a class="button primary" href="@@LOGO_PNG@@" download="foodie-logo.png">Download PNG</a></li>
+          <li><div><strong>App icon · PNG</strong><small>512 × 512 · transparent margin around the tile</small></div><a class="button primary" href="@@ICON_PNG@@" download="foodie-icon.png">Download PNG</a></li>
+          <li><div><strong>Presentation board · PNG</strong><small>1200 × 800 · light/dark logo, icon sizes, and palette</small></div><a class="button" href="@@BOARD_PNG@@" download="foodie-preview.png">Download board</a></li>
+        </ul>
+      </section>
+
+      <section aria-label="Full presentation board">
+        <details><summary>View the complete presentation board</summary><img class="board" src="@@BOARD_PNG@@" width="1200" height="800" alt="Foodie identity presentation showing both logo variants, small-size icons, and the five-color palette"></details>
+      </section>
+    </main>
+    <footer>
+      <p><strong>Foodie · Approved drumstick &amp; sparkles identity.</strong> Keeping the kitchen magic, with the chicken drumstick as the central mark.</p>
+      <p>This is an image-review document, not the running application. No scripts, analytics, web fonts, or external requests are needed.</p>
+    </footer>
+  </div>
+</body>
+</html>

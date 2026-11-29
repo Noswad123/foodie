@@ -1,6 +1,25 @@
 .env
 .env.local
+.env.*
+!.env.example
 .DS_Store
+
+# Private operational state belongs outside this checkout. These exclusions are
+# a safety net, not a migration of files already tracked in repository history.
+/secrets/
+/backups/
+/exports/
+/imports/
+/state/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.dump
+*.zip
+*.tar
+*.tar.gz
+*.tgz
 
 # Python
 __pycache__/

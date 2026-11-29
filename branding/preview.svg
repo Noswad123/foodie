@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="preview-title preview-desc">
+  <title id="preview-title">Foodie logo concept — drumstick and sparkles</title>
+  <desc id="preview-desc">Presentation of the Foodie chicken-drumstick logo on light and dark surfaces, standalone icons, and the midnight, crispy-gold, mint-spark, and cream palette.</desc>
+  <rect width="1200" height="800" fill="#EDE8DE"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="64" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#49616A">FOODIE / IDENTITY CONCEPT 02</text>
+    <text x="64" y="116" font-size="35" font-weight="700" fill="#142C38">A little kitchen magic.</text>
+    <text x="64" y="148" font-size="16" fill="#49616A">A golden chicken drumstick and a few sparks of kitchen magic.</text>
+    <rect x="48" y="184" width="1104" height="218" rx="26" fill="#FFF8EA"/>
+    <text x="80" y="222" font-size="12" font-weight="700" letter-spacing="2" fill="#49616A">LIGHT SURFACE</text>
+    <image href="foodie-logo.svg" x="280" y="228" width="630" height="180"/>
+    <rect x="48" y="422" width="1104" height="218" rx="26" fill="#0B1D27"/>
+    <text x="80" y="460" font-size="12" font-weight="700" letter-spacing="2" fill="#97B0B9">DARK SURFACE</text>
+    <image href="foodie-logo-dark.svg" x="280" y="466" width="630" height="180"/>
+    <image href="foodie-icon.svg" x="64" y="673" width="72" height="72"/>
+    <image href="foodie-icon.svg" x="156" y="696" width="40" height="40"/>
+    <image href="foodie-icon.svg" x="216" y="709" width="24" height="24"/>
+    <image href="foodie-icon.svg" x="258" y="717" width="16" height="16"/>
+    <text x="66" y="770" font-size="11" fill="#49616A">APP ICON / SMALL-SIZE CHECK</text>
+    <g transform="translate(664 682)">
+      <rect width="92" height="48" rx="12" fill="#142C38"/>
+      <rect x="108" width="92" height="48" rx="12" fill="#F4C66A"/>
+      <rect x="216" width="92" height="48" rx="12" fill="#6ED8C3"/>
+      <rect x="324" width="92" height="48" rx="12" fill="#FFF8EA"/>
+      <g font-size="11" fill="#49616A">
+        <text x="0" y="70">MIDNIGHT</text>
+        <text x="108" y="70">CRISPY GOLD</text>
+        <text x="216" y="70">MINT SPARK</text>
+        <text x="324" y="70">WARM CREAM</text>
+      </g>
+    </g>
+  </g>
+</svg>

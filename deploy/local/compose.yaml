@@ -1,0 +1,29 @@
+name: foodie
+
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.31.0
+    # Start manually; do not automatically launch on every Docker restart.
+    restart: "no"
+    ports:
+      - "127.0.0.1:9925:9000"
+    mem_limit: 1g
+    cpus: 1.0
+    environment:
+      ALLOW_SIGNUP: "false"
+      DB_ENGINE: sqlite
+      PUID: "1000"
+      PGID: "1000"
+      TZ: America/New_York
+      BASE_URL: http://localhost:9925
+      HOST_IP: ""
+    volumes:
+      - mealie-data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  mealie-data:

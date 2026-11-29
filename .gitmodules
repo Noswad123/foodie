@@ -1,0 +1,3 @@
+[submodule "mealie"]
+	path = app/mealie
+	url = https://github.com/Noswad123/mealie.git

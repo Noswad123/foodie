@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="160" viewBox="0 0 560 160" role="img" aria-labelledby="foodie-dark-title foodie-dark-desc">
+  <title id="foodie-dark-title">Foodie</title>
+  <desc id="foodie-dark-desc">Foodie wordmark in warm cream for dark backgrounds, paired with a golden chicken drumstick and three mint four-point sparkles. A matching sparkle dots the i.</desc>
+  <g transform="translate(12 12) scale(1.0625)">
+    <rect x="4" y="4" width="120" height="120" rx="32" fill="#142C38" stroke="#294A54" stroke-width="2"/>
+    <g data-part="drumstick">
+      <path data-part="bone" d="M48 74L30 92C24 89 18 93 18 99C18 104 22 108 27 108C27 114 34 117 39 113C43 110 42 105 39 101L57 83Z" fill="#FFF8EA"/>
+      <path data-part="meat" d="M46 90C42 86 41 80 45 74L51 65C45 53 47 42 56 35C62 30 70 29 77 31C83 25 94 27 101 35C111 45 111 58 105 67C102 73 96 77 89 78L71 80L59 91C55 94 50 94 46 90Z" fill="#F4C66A"/>
+      <path d="M61 44C67 38 75 38 81 42" fill="none" stroke="#142C38" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="90" cy="54" rx="2" ry="2" fill="#142C38" opacity="0.16"/>
+    </g>
+    <g data-part="sparkles" fill="#6ED8C3">
+      <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(32 29) scale(1.1)"/>
+      <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(104 18) scale(0.7)"/>
+      <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(96 98) scale(0.9)"/>
+    </g>
+  </g>
+  <g transform="translate(178 26) scale(1.05)" fill="none" stroke="#FFF8EA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 91V15H51M8 49H43"/>
+    <ellipse cx="88" cy="64" rx="22" ry="27"/>
+    <ellipse cx="147" cy="64" rx="22" ry="27"/>
+    <ellipse cx="206" cy="64" rx="22" ry="27"/>
+    <path d="M228 11V91M260 41V91"/>
+    <path d="M284 62H330C330 47 321 37 307 37C292 37 282 48 282 64C282 80 292 91 308 91C317 91 324 88 330 83"/>
+  </g>
+  <path d="M451 32.3L454.2 40.8L462.7 44L454.2 47.2L451 55.7L447.8 47.2L439.3 44L447.8 40.8Z" fill="#6ED8C3"/>
+</svg>

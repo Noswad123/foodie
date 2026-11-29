@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="foodie-mono-title foodie-mono-desc" color="#142C38">
+  <title id="foodie-mono-title">Foodie monochrome icon</title>
+  <desc id="foodie-mono-desc">A single-color chicken drumstick with three four-point sparkles, without a background tile.</desc>
+  <g data-part="drumstick" fill="currentColor">
+    <path data-part="bone" d="M48 74L30 92C24 89 18 93 18 99C18 104 22 108 27 108C27 114 34 117 39 113C43 110 42 105 39 101L57 83Z"/>
+    <path data-part="meat" d="M46 90C42 86 41 80 45 74L51 65C45 53 47 42 56 35C62 30 70 29 77 31C83 25 94 27 101 35C111 45 111 58 105 67C102 73 96 77 89 78L71 80L59 91C55 94 50 94 46 90Z"/>
+  </g>
+  <g data-part="sparkles" fill="currentColor">
+    <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(32 29) scale(1.1)"/>
+    <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(104 18) scale(0.7)"/>
+    <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(96 98) scale(0.9)"/>
+  </g>
+</svg>
