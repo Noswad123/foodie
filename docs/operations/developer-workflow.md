@@ -10,11 +10,14 @@ This is public identity/source evidence, **not private VM receipt/data-audit pro
 The [original first-release record](identity-rollout.md#release-identity) and
 [historical validation](../changelog/2026-11-29-identity-release.md) are unchanged.
 
-Develop in `client/`, not the legacy root `frontend/`. Backend source is physically
+Develop the frontend only in `client/`; the legacy root Svelte/Bun app was removed.
+Backend source is physically
 `server/src/` but still installs/imports as Python package `mealie`. These are
 ordinary parent-repository files; no submodule checkout is needed. The completed
-worktree migration and identity edits remain uncommitted. A future reviewed parent
-commit publishes the files; separate fork publication/gitlink updates are obsolete.
+source-layout migration and fixture safety fix were published at `066d174`.
+Separate fork publication/gitlink updates are obsolete. Both legacy Go and
+Svelte/Bun source prototypes are now removed from the worktree, but neither
+cleanup is committed or pushed; published `066d174` still contains both.
 See the [source contract](../architecture/source-layout.md) for provenance,
 packaging and archived upstream configuration boundaries. Workflow approval does
 not authorize production deployment or agent Git writes. No production commands
@@ -60,7 +63,8 @@ Docker frontend workdir is `/client`; seeded unit locales bind under
 downloads belong under `client/public/`. The backend runs the pinned image plus
 the host manifest patch, not every host backend edit. Installed image paths retain
 `site-packages/mealie/`: filesystem relocation is not a Python namespace rename.
-No active root mise or legacy makefile commands are part of this workflow.
+No active root mise setup exists; the legacy root makefile, Dockerfile and Compose
+have been removed. Use the active tooling under `deploy/` and `server/docker/`.
 
 ### Build once, package and promote
 
@@ -84,8 +88,8 @@ secrets, Git metadata and caches are excluded. New frontend files need not be
 staged merely to enter a snapshot. The portable 639-file backend inventory rejects
 missing/added/modified backend source or assets except the manifest patch; the
 lockfile and project/dependency groups remain fixed. The strict full-source builder
-separately requires a reviewed clean **parent** checkout, and rejects the current
-dirty migration. This documentation authorizes no staging, commits or pushes.
+separately requires a reviewed clean **parent** checkout and rejects uncommitted
+changes. This documentation authorizes no staging, commits or pushes.
 
 Typecheck comparison reads the original exact upstream baseline through a retained
 single-commit disk cache, not `.git/modules/mealie`. First use/cache mismatch
@@ -239,8 +243,8 @@ commit from the push; repair history only with explicit approval. See the
 
 ### Future CI phase — not configured
 
-After approved publication of the ordinary source files in a parent commit,
-a future parent GitHub workflow should use a normal checkout (no submodules),
+The ordinary source files are published in the parent repository. A future
+parent GitHub workflow should use a normal checkout (no submodules),
 invoke the same build script, retain the archive plus trusted SHA,
 and promote that **same CI-built artifact** through a manually approved production
 environment. Use least-privilege OIDC/IAP, not JSON service-account keys. No CI

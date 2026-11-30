@@ -43,7 +43,7 @@ class DockerContextIntegrationTests(unittest.TestCase):
                       "client/node_modules/a.js", "client/.nuxt/a.js", "client/.output/a.js",
                       "client/secrets/token", "client/app/credentials/token", "server/src/__pycache__/x.pyc",
                       "server/dev/data/secret.db", "server/tests/data/private.zip",
-                      "frontend/legacy.js", "internal/legacy.go", "upstream/mealie/README.md"}
+                      "frontend/legacy.js", "unrelated/legacy.txt", "upstream/mealie/README.md"}
             token = uuid.uuid4().hex
             for name in allowed | denied:
                 target = context / name

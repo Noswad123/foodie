@@ -1,5 +1,9 @@
 # Changelog
 
+- [2026-11-30 — Legacy application retirement](2026-11-30-legacy-app-retirement.md):
+  completed worktree removal of Go and Svelte/Bun prototypes, user-confirmed
+  Airtable completion, historical source assessment and retained-data boundaries;
+  neither cleanup committed or pushed.
 - [2026-11-30 — Fixture credential sanitization](2026-11-30-fixture-sanitization.md):
   preserve recipe metadata, remove embedded page credentials, and pin narrowly
   approved fixture replacements without weakening upstream integrity checks.

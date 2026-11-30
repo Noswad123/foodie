@@ -10,8 +10,10 @@ manifest and the final corresponding-source archive, not the private VM data aud
 See the [current workflow](docs/operations/developer-workflow.md) and
 [original release provenance](docs/operations/identity-rollout.md).
 
-This public repository preserves the original Go 1.24 / Svelte / Bun prototype
-alongside the new Mealie source integration. They are separate applications.
+The active application is Vue/Nuxt plus Python/Mealie. Both standalone source
+prototypes (Svelte/Bun and Go) have been removed from the worktree. Airtable
+migration is user-confirmed complete; no recurring sync, Python port or Go
+microservice is planned.
 
 | Task | Documentation |
 | --- | --- |
@@ -30,9 +32,10 @@ alongside the new Mealie source integration. They are separate applications.
 - `upstream/mealie/`: original notices, docs/configuration and historical provenance;
   its archived `.github` workflows are not active parent CI.
 - `deploy/local/compose.yaml`: local Mealie; `scripts/`: private-state helpers.
-- `cmd/`, `internal/`, `frontend/`, root `docker-compose.yml`: legacy prototype.
-  Its Compose file contains development credentials and publicly bound ports;
-  **do not use it to run Mealie or expose it as a production stack**.
+- Legacy Go source, root Go metadata, Dockerfile, Compose, makefile and Go debug
+  launch configuration are retired and removed. Active Docker/Compose tooling
+  lives under `deploy/` and `server/docker/`; root `.dockerignore` remains the
+  security policy for the full-source build context.
 
 These are ordinary files in one repository, not a submodule. The filesystem name
 `server/src` still installs/imports as Python package `mealie`; no mass import
@@ -41,23 +44,24 @@ upstream images; the installed cloud app has Foodie's identity. Runtime data liv
 in Docker volumes; helper backups, imports, exports and tokens belong outside the checkout.
 See [source relationships](docs/architecture/source-layout.md).
 
-The earlier integration commit `2a8e691` exists; the source-layout migration and
-identity edits remain uncommitted. A future reviewed parent commit can publish
-all ordinary source files—no separate fork publication or gitlink update is needed.
-The identity builder records parent HEAD plus truthful dirty snapshot metadata.
-This work makes no commits or pushes. Legacy code and Git history remain intact.
+Source ownership is in this one repository: no separate fork publication or
+gitlink update is needed. The identity builder records parent HEAD plus truthful
+dirty snapshot metadata. Git history is preserved; neither prototype cleanup is
+committed or pushed, and neither changes production. Last published commit
+`066d174` still contains both prototypes. See the
+[completed retirement decision](docs/changelog/2026-11-30-legacy-app-retirement.md)
+for source assessment and retained-data boundaries.
 
 ## Local use
 
-An ordinary clone is the checkout model (SSH access required for this URL).
-Until the migration is published, it does not reproduce the prepared worktree:
+An ordinary clone is the checkout model (SSH access required for this URL):
 
 ```sh
 git clone git@github.com:Noswad123/foodie.git
 cd foodie
 ```
 
-From the prepared checkout's root, start the isolated Docker-only HMR stack
+From the checkout root, start the isolated Docker-only HMR stack
 (Python 3.11+ and Docker Compose v2; no host Node/pnpm required):
 
 ```sh
@@ -66,7 +70,7 @@ python3 scripts/dev_foodie.py logs
 python3 scripts/dev_foodie.py down
 ```
 
-Open `http://127.0.0.1:3000`; edit `client/`, not legacy root `frontend/`.
+Open `http://127.0.0.1:3000`; frontend edits belong only in `client/`.
 First boot downloads images/dependencies; `down` preserves volumes. Backend is
 loopback port 9926 with separate `foodie-dev_mealie-data`, never a production proxy.
 Read the [dev stack instructions](deploy/dev/README.md) for the fresh local admin
@@ -75,8 +79,8 @@ or import production data. HMR is not a production/PWA parity check.
 
 Build a release off the VM with `python3 scripts/release_foodie.py build`.
 See the [workflow](docs/operations/developer-workflow.md) for checks, SDK-laptop
-handoff and explicit production approval. The strict full-source builder still
-requires a clean parent checkout and rejects this dirty migration as designed.
+handoff and explicit production approval. The strict full-source builder
+requires a clean parent checkout; uncommitted changes fail that gate.
 The upstream port-9925 fallback remains in
 [deployment operations](docs/operations/deployment.md).
 

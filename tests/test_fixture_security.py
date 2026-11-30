@@ -116,9 +116,35 @@ class ScannerTests(unittest.TestCase):
         with patch.object(scanner, "MAX_BYTES", 10), contextlib.redirect_stdout(output):
             self.assertTrue(scanner.scan(self.root))
         self.assertIn('unscannable path="large" count=1', output.getvalue())
-        with patch.object(scanner, "git", return_value=b"missing\0"), contextlib.redirect_stdout(output):
+        with patch.object(scanner, "git", side_effect=[b"missing\0", b""]), contextlib.redirect_stdout(output):
             self.assertTrue(scanner.scan(self.root))
         self.assertIn('unscannable path="missing" count=1', output.getvalue())
+
+    def test_intended_worktree_deletions_are_skipped_but_revision_is_still_scanned(self):
+        secret = b"AK" + b"IA" + b"A" * 16
+        path = self.root / "removed.txt"
+        path.write_bytes(secret)
+        scanner.git(self.root, "add", "removed.txt")
+        tree = scanner.git(self.root, "write-tree").decode().strip()
+        path.unlink()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertFalse(scanner.scan(self.root))
+        self.assertIn("deleted_paths=1", output.getvalue())
+        self.assertIn("files=0 findings=0", output.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(scanner.scan(self.root, tree))
+
+    def test_deleted_listing_cannot_hide_reappeared_or_unreadable_inputs(self):
+        path = self.root / "returned.txt"
+        path.write_bytes(b"AK" + b"IA" + b"A" * 16)
+        with patch.object(scanner, "git", side_effect=[b"returned.txt\0", b"returned.txt\0"]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(scanner.scan(self.root))
+        with patch.object(scanner, "git", side_effect=[b"returned.txt\0", b"returned.txt\0"]), \
+                patch.object(Path, "open", side_effect=PermissionError), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(scanner.scan(self.root))
 
     def test_extractor_refuses_credentials_inside_recipe_but_discards_page_config(self):
         secret = "AK" + "IA" + "A" * 16

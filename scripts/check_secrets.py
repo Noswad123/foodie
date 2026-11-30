@@ -88,6 +88,8 @@ def git(root, *args):
 def scan(root, revision=None):
     count = 0
     failures = 0
+    deleted = set()
+    deleted_skipped = 0
     if revision:
         tree = git(root, "rev-parse", "--verify", "--end-of-options", revision + "^{tree}").decode().strip()
         entries = []
@@ -101,6 +103,7 @@ def scan(root, revision=None):
             entries.append((os.fsdecode(name), oid.decode()))
     else:
         names = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0")
+        deleted = {os.fsdecode(name) for name in git(root, "ls-files", "-z", "--deleted").split(b"\0") if name}
         entries = [(os.fsdecode(name), None) for name in sorted(set(names)) if name]
     for name, oid in entries:
         count += 1
@@ -113,6 +116,13 @@ def scan(root, revision=None):
                 path = root / name
                 if any(parent.is_symlink() for parent in path.parents):
                     raise ValueError("symlink")
+                # The working tree may intentionally remove tracked files. Only
+                # skip paths Git also reports deleted, never unreadable/existing
+                # inputs or files absent from an actual revision tree.
+                if name in deleted and not path.exists() and not path.is_symlink():
+                    count -= 1
+                    deleted_skipped += 1
+                    continue
                 if path.is_symlink():
                     data = os.fsencode(os.readlink(path))
                 else:
@@ -125,6 +135,8 @@ def scan(root, revision=None):
         except (OSError, ValueError, subprocess.SubprocessError):
             print(f"unscannable path={json.dumps(name, ensure_ascii=True)} count=1")
             failures += 1
+    if deleted_skipped:
+        print(f"deleted_paths={deleted_skipped}")
     print(f"files={count} findings={failures}")
     return bool(failures)
 

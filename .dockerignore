@@ -1,6 +1,6 @@
 # Effective for server/docker/Dockerfile with the repository root as context,
 # including Docker's legacy builder (which ignores Dockerfile-specific files).
-# Allow only full-source build inputs, never the unrelated legacy application.
+# Allow only full-source build inputs, never unrelated repository content.
 **
 !client/
 !client/**

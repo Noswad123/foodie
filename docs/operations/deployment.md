@@ -3,10 +3,11 @@
 ## Overview
 
 Local fallback and cloud bootstrap Compose templates select upstream Mealie
-v3.31.0; they do not describe the installed cloud identity image. The root
-`docker-compose.yml` belongs to the unchanged legacy Go/PostgreSQL stack: it
-contains default development credentials, PostgreSQL 16 and public port bindings.
-Never select it for Mealie.
+v3.31.0; they do not describe the installed cloud identity image. The legacy
+Go/PostgreSQL root Compose, Dockerfile and makefile have been retired and removed.
+Active Docker/Compose configs are only under `deploy/` and `server/docker/`;
+root `.dockerignore` remains the full-source build security policy. This source
+cleanup does not stop or change existing local/cloud services or volumes.
 
 Foodie is user-confirmed deployed, with reported public branding/source checks,
 not a private VM receipt/data-audit verification. Use the
@@ -53,7 +54,8 @@ It does not restore data, change DNS or enable Caddy. This is a bootstrap instal
   volumes or initialize a replacement volume to fix login or upgrade problems.
 - Caddy is behind the `public` profile and already serves public HTTPS as reported.
   Keep it running during identity cutover. Only its fixed container address is
-  trusted for forwarding headers.
+  trusted for forwarding headers. Its third-party Go binary is unrelated to the
+  retired application source and is retained.
 - The existing cloud restore succeeded per the user's report. Do not restore it again
   merely because bootstrap's final message says a new installation needs a restore.
 - A 768 MiB Mealie cap and 1 GiB VM do not establish peak-load safety. Build images

@@ -3,20 +3,24 @@
 ## Overview
 
 Foodie now owns ordinary `client/`, `server/` and `upstream/mealie/` files in
-`Noswad123/foodie`. The physical migration is complete in the worktree, not yet
-committed or published. The earlier integration commit `2a8e691` (`incorporate
-mealie`) remains history; a future reviewed parent commit publishes all source.
+`Noswad123/foodie`. The source-layout migration and fixture safety fix were
+published at `066d174`; the earlier integration commit `2a8e691` (`incorporate
+mealie`) remains history. Neither prototype cleanup is committed or pushed;
+`066d174` still contains the prior Go/Svelte application.
 Separate fork publication and parent gitlink updates are no longer prerequisites.
 
 The imported baseline is Mealie `v3.31.0`, commit
 `c87f20d1293b6e7732afe1b25d07ed79152b75a8`, originally integrated through
 [Noswad123/mealie](https://github.com/Noswad123/mealie) from
 [mealie-recipes/mealie](https://github.com/mealie-recipes/mealie). Those identities
-are historical provenance, not a current gitlink. No legacy source/history was
-removed: root `frontend/`, `cmd/`, `internal/`, `makefile`, Go files and root
-Compose/Dockerfile remain the separate Go/Svelte prototype, not active app tooling.
-Its Compose has development credentials/public bindings and an absent `./backend`
-context; do not use it for Foodie or recommend its make targets.
+are historical provenance, not a current gitlink. The standalone root Svelte/Bun
+frontend was removed (19 tracked files, including `bun.lockb`), along with its
+obsolete ignore section. The user then confirmed Airtable migration complete and
+authorized removal of all Go implementation: 12 Go source files under `cmd/` and
+`internal/`, root `go.mod`/`go.sum`, `makefile`, Dockerfile, `docker-compose.yml`
+and `.vscode/launch.json` (18 files). Generic `.vscode/settings.json` is retained.
+Git history is preserved. See the [completed retirement record](../changelog/2026-11-30-legacy-app-retirement.md);
+no recurring Airtable sync, Python port or Go microservice is planned.
 
 ## API / Interfaces
 
@@ -96,8 +100,8 @@ tracked ordinary client/backend source (no gitlinks), and the portable contract.
 It makes no Docker calls. Explicit `--build` uses repository-root context,
 `server/docker/Dockerfile`, target `production`, parent commit labels and default
 tag `foodie:source-<12-character parent revision>`. It requires at least 4 GiB
-Docker memory, never pushes/deploys, and rejects the current dirty migration.
-The full production image build has not been run for this migration.
+Docker memory, never pushes/deploys, and rejects uncommitted parent changes.
+The full production image build was not run for the source-layout migration.
 Root `.dockerignore` restricts this context to client, backend source/metadata,
 Docker helpers and the upstream license, excluding local environment files,
 Git, private state and generated dependencies. This works with legacy Docker as
@@ -113,9 +117,19 @@ manual promotion and guarded rollback; compilation does not belong on the 1 GiB 
   they are not required to validate source, clone, build or run the application.
 - No active root mise setup exists. The upstream mise configuration is archived
   reference material only, like upstream CI/configuration generally.
+- No root makefile, Dockerfile or Compose remains. Active Docker/Compose configs
+  are under `deploy/` and `server/docker/`; root `.dockerignore` remains intact.
+  Caddy's third-party Go binary is unrelated to the retired implementation.
+- No local legacy frontend `node_modules`, private `.env` or build caches were
+  found or removed. Transitive Svelte/Bun references in `client/pnpm-lock.yaml`
+  remain untouched: they are not a standalone application. The active Vue client
+  and Python backend were not removed or changed by this cleanup.
 - All 18 canonical backend fixture ZIPs were preserved; explicit
   `server/.gitignore` exceptions make them trackable. Private ZIPs remain excluded.
-  The separate legacy tracked private-data exposure review remains unresolved.
+  `shared/`, `img/`, branding assets, dumps/SQL, uploads, exports, backups, local
+  volumes and external Python migration journals/provenance are deliberately
+  preserved. Their separate retention/privacy review remains unresolved;
+  source retirement does not remediate public history.
 - Full-source cleanliness is not a snapshot build requirement; conversely a
   successful snapshot does not establish clean Git, a full backend build or cloud
   acceptance. Typecheck debt remains: complete-tree validation currently reports
@@ -127,14 +141,15 @@ manual promotion and guarded rollback; compilation does not belong on the 1 GiB 
 
 ## Example usage
 
-From the prepared checkout root, inspect strict source eligibility without Docker:
+From the checkout root, inspect strict source eligibility without Docker:
 
 ```sh
 python3 scripts/build_foodie.py --check
 ```
 
-Expect rejection while the parent migration worktree is dirty. For ordinary UI
-development use `python3 scripts/dev_foodie.py up`, not the legacy root makefile.
+Expect rejection if the parent worktree has uncommitted changes. For ordinary UI
+development use `python3 scripts/dev_foodie.py up`; the legacy root makefile has
+been removed.
 
 Optional native backend setup, from `server/`, requires compatible Python 3.14,
 uv, system libraries, dependencies and isolated disposable state:
