@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Egy váratlan hiba történt"
+    },
+    "recipe": {
+        "unique-name-error": "A receptek neveinek egyedi értéknek kell lenniük",
+        "recipe-created": "Recept létrehozva",
+        "made-this-as-side": "{name} ezt főétel mellé készítette",
+        "made-this-for-breakfast": "{name} ezt készítette reggelire",
+        "made-this-for-lunch": "{name} ezt készítette ebédre",
+        "made-this-for-dinner": "{name} ezt készítette vacsorára",
+        "made-this-for-snack": "{name} ezt készítette uzsonnára",
+        "made-this-for-drink": "{name} ezt italhoz készítette",
+        "made-this-for-dessert": "{name} ezt készítette desszertnek",
+        "recipe-image-deleted": "Receptkép törölve",
+        "recipe-defaults": {
+            "name": "Új recept"
+        },
+        "servings-text": {
+            "makes": "Elkészítések",
+            "serves": "Adag",
+            "serving": "Adag",
+            "servings": "Adag",
+            "yield": "Adag",
+            "yields": "Késleltetve"
+        },
+        "and-amount": "és {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "Az AI szolgáltatások nem engedélyezettek",
+            "ai-request-failed": "The AI provider was unable to complete the request. Please try again",
+            "image-provider-not-enabled": "Az AI képszolgáltatások nem engedélyezettek",
+            "invalid-mealie-export": "Úgy tűnik, ez egy a Mealie-ből exportált recept, de nem sikerült importálni",
+            "no-recipe-found": "A megadott forrásban nem található recept",
+            "no-source": "Nincs tartalom, kép vagy URL megadva",
+            "provider-returned-nothing": "Az AI szolgáltató nem adott vissza receptet",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "A megadott forrásból nem sikerült tartalmat kiolvasni",
+            "video-download-failed": "A videó letöltése nem lehetséges. Ennek lehet, hogy privát, törölték vagy egy nem támogatott oldalról származik"
+        },
+        "create-progress": {
+            "creating-recipe": "Recept létrehozása...",
+            "creating-recipe-from-transcript-with-ai": "Recept készítése beszédfelvételből AI-val...",
+            "creating-recipe-from-webpage-data": "Recept készítése a weboldal adataiból...",
+            "downloading-image": "Kép letöltése...",
+            "downloading-video": "Videó letöltése...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Recept adatok kibontása...",
+            "fetching-webpage": "A weboldal betöltése folyamatban...",
+            "organizing-recipe": "Recept összeállítása...",
+            "reading-images-with-ai": "Képek olvasása AI-val...",
+            "reading-source-with-ai": "Források olvasása AI-val...",
+            "transcribing-audio-with-ai": "Hanganyagok átírása AI-val...",
+            "translating-recipe": "Recept fordítása..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Nem található recept a beállítottt szabályok alapján",
+        "entry-type": {
+            "breakfast": "reggeli",
+            "lunch": "ebéd",
+            "dinner": "vacsora",
+            "side": "kisétkezés",
+            "snack": "rágcsa",
+            "drink": "ital",
+            "dessert": "desszert"
+        }
+    },
+    "user": {
+        "user-updated": "Felhasználó frissítve",
+        "password-updated": "Jelszó frissítve",
+        "invalid-current-password": "Érvénytelen jelenlegi jelszó",
+        "ldap-update-password-unavailable": "A jelszó frissítése sikertelen, a felhasználó LDAP-al lépett be"
+    },
+    "group": {
+        "report-deleted": "A jelentés törlésre került."
+    },
+    "exceptions": {
+        "permission-denied": "Nincs jogosultsága a műveletet végrehajtásához",
+        "recursive-recipe-link": "Egy recept nem hivatkozhat önmagára, sem közvetlenül, sem közvetve",
+        "no-entry-found": "A kért erőforrás nem található",
+        "rate-limit-error": "Az AI-szolgáltató korlátozza a kérések számát. Kérjük, várjon egy kis időt, majd próbálja meg újra",
+        "integrity-error": "Adatbázis integritás hiba",
+        "username-conflict-error": "A felhasználónév már foglalt",
+        "email-conflict-error": "Ez az e-mail cím már használatban van"
+    },
+    "notifications": {
+        "generic-created": "{name} létrehozva",
+        "generic-updated": "{name} frissítve lett",
+        "generic-created-with-url": "{name} létrehozva, {url}",
+        "generic-updated-with-url": "{name} frissítve, {url}",
+        "generic-duplicated": "{name} duplikálva",
+        "generic-deleted": "{name} törölve lett",
+        "logged-out": "Kijelentkezett",
+        "event-title": {
+            "test-message": "Teszt üzenet",
+            "webhook-task": "Webhook-feladat",
+            "recipe-created": "Recept létrehozva",
+            "recipe-updated": "Recept frissítve",
+            "recipe-deleted": "Recept törölve",
+            "user-signup": "Felhasználói regisztráció",
+            "data-migrations": "Adatmigráció",
+            "data-export": "Adatok exportálása",
+            "data-import": "Adatok importálása",
+            "mealplan-entry-created": "Menüterv bejegyzés létrehozva",
+            "mealplan-entry-updated": "Menüterv bejegyzés frissítve",
+            "mealplan-entry-deleted": "Menüterv bejegyzés törölve",
+            "shopping-list-created": "Bevásárlólista létrehozva",
+            "shopping-list-updated": "Bevásárlólista frissítve",
+            "shopping-list-deleted": "Bevásárlólista törölve",
+            "cookbook-created": "Szakácskönyv létrehozva",
+            "cookbook-updated": "Szakácskönyv frissítve",
+            "cookbook-deleted": "Szakácskönyv törölve",
+            "tag-created": "Címke létrehozva",
+            "tag-updated": "Címke módosítva",
+            "tag-deleted": "Címke törölve",
+            "category-created": "Kategória létrehozva",
+            "category-updated": "Kategória frissítve",
+            "category-deleted": "Kategória törölve",
+            "label-created": "Címke létrehozva",
+            "label-updated": "Címke frissítve",
+            "label-deleted": "Címke törölve"
+        },
+        "test-message-body": "Ez egy teszt értesítés a Mealie-től.",
+        "mealplan-entry-created": "Menüterv bejegyzés létrehozva {date}-ra/re, mint {entry_type} típus",
+        "mealplan-entry-updated": "Menüterv bejegyzés frissítve {date}-ra/re, mint {entry_type} típus",
+        "mealplan-entry-deleted": "Menüterv bejegyzés törölve {date}-ra/re, mint {entry_type} típus",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "év",
+        "day": "nap",
+        "hour": "óra",
+        "minute": "perc",
+        "second": "másodperc",
+        "millisecond": "ezredmásodperc",
+        "microsecond": "mikroszekundum"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie elfelejtett jelszó",
+            "header_text": "Elfelejtett jelszó",
+            "message_top": "Ön a jelszava visszaállítását kérte.",
+            "message_bottom": "Kérjük, kattintson a fenti gombra a jelszó visszaállításához.",
+            "button_text": "Jelszó visszaállítása"
+        },
+        "invitation": {
+            "subject": "Meghívás a Mealie-hoz való csatlakozásra",
+            "header_text": "Meghívód érkezett!",
+            "message_top": "Meghívást kaptál, hogy csatlakozz Mealie-hoz.",
+            "message_bottom": "Kérjük, kattintson a fenti gombra a meghívás elfogadásához.",
+            "button_text": "Meghívás elfogadása"
+        },
+        "test": {
+            "subject": "Mealie teszt e-mail",
+            "header_text": "Teszt e-mail",
+            "message_top": "Ez egy teszt e-mail.",
+            "message_bottom": "Kérjük, kattintson a fenti gombra az e-mail teszteléséhez.",
+            "button_text": "Mealie megnyitása"
+        }
+    }
+}

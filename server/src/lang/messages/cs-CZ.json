@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Došlo k nečekané chybě"
+    },
+    "recipe": {
+        "unique-name-error": "Názvy receptů musí být jedinečné",
+        "recipe-created": "Recept byl vytvořen",
+        "made-this-as-side": "{name} udělal jako přílohu",
+        "made-this-for-breakfast": "{name} na snídani",
+        "made-this-for-lunch": "{name} udělal na oběd",
+        "made-this-for-dinner": "{name} udělal na večeři",
+        "made-this-for-snack": "{name} udělal ke svačině",
+        "made-this-for-drink": "{name} udělal k pití",
+        "made-this-for-dessert": "{name} udělal jako dezert",
+        "recipe-image-deleted": "Obrázek receptu odstraněn",
+        "recipe-defaults": {
+            "name": "Nový recept"
+        },
+        "servings-text": {
+            "makes": "Vytvoří",
+            "serves": "Porce",
+            "serving": "Porce",
+            "servings": "Porcí",
+            "yield": "Výnos",
+            "yields": "Výnosy"
+        },
+        "and-amount": "a {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "AI služby nejsou povoleny",
+            "ai-request-failed": "Poskytovatel AI nemohl požadavek dokončit. Zkuste to prosím znovu",
+            "image-provider-not-enabled": "AI obrazové služby nejsou povoleny",
+            "invalid-mealie-export": "Vypadá to jako recept exportovaný z Mealie, ale nelze jej importovat",
+            "no-recipe-found": "V poskytnutém zdroji nebyl nalezen žádný recept",
+            "no-source": "Nebyl poskytnut žádný obsah, obrázky nebo URL",
+            "provider-returned-nothing": "Poskytovatel AI nevrátil recept",
+            "unknown-error": "Při vytváření receptu nastala chyba. Zkuste to prosím znovu",
+            "unreadable-source": "Ze zadaného zdroje nelze číst žádný obsah",
+            "video-download-failed": "Video nelze stáhnout. Může být soukromé, odstraněno nebo z nepodporovaného webu"
+        },
+        "create-progress": {
+            "creating-recipe": "Vytváření receptu...",
+            "creating-recipe-from-transcript-with-ai": "Vytváření receptu pomocí AI přepisu...",
+            "creating-recipe-from-webpage-data": "Vytváření receptu z webových stránek...",
+            "downloading-image": "Stahování obrázku...",
+            "downloading-video": "Stahování videa...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Extrahování dat receptu...",
+            "fetching-webpage": "Načítání webové stránky...",
+            "organizing-recipe": "Organizování receptu...",
+            "reading-images-with-ai": "Čtení obrázků s AI...",
+            "reading-source-with-ai": "Čtení zdroje s AI...",
+            "transcribing-audio-with-ai": "Přepisování zvuku pomocí AI...",
+            "translating-recipe": "Překládání receptu..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Žádné recepty neodpovídají vašim pravidlům",
+        "entry-type": {
+            "breakfast": "snídaně",
+            "lunch": "oběd",
+            "dinner": "večeře",
+            "side": "příloha",
+            "snack": "svačina",
+            "drink": "nápoj",
+            "dessert": "dezert"
+        }
+    },
+    "user": {
+        "user-updated": "Uživatel aktualizován",
+        "password-updated": "Heslo aktualizováno",
+        "invalid-current-password": "Nesprávné současné heslo",
+        "ldap-update-password-unavailable": "Nelze aktualizovat heslo, uživatel je spravován protokolem LDAP"
+    },
+    "group": {
+        "report-deleted": "Sestava odstraněna."
+    },
+    "exceptions": {
+        "permission-denied": "Nemáte oprávnění k provedení této akce",
+        "recursive-recipe-link": "Recept se nemůže sám sebe přímo ani nepřímo odkazovat",
+        "no-entry-found": "Požadovaný prostředek nebyl nalezen",
+        "rate-limit-error": "Poskytovatel AI momentálně limituje počet požadavků. Počkejte prosím chvíli a zkuste to znovu",
+        "integrity-error": "Chyba integrity databáze",
+        "username-conflict-error": "Toto uživatelské jméno je již používáno",
+        "email-conflict-error": "Tento e-mail je již používán"
+    },
+    "notifications": {
+        "generic-created": "{name} byl vytvořen",
+        "generic-updated": "{name} byl aktualizován",
+        "generic-created-with-url": "{name} byl vytvořen, {url}",
+        "generic-updated-with-url": "{name} byl aktualizován, {url}",
+        "generic-duplicated": "{name} byl duplikován",
+        "generic-deleted": "{name} byl odstraněn",
+        "logged-out": "Odhlášení",
+        "event-title": {
+            "test-message": "Testovací zpráva",
+            "webhook-task": "Webhook úkol",
+            "recipe-created": "Recept byl vytvořen",
+            "recipe-updated": "Recept byl aktualizován",
+            "recipe-deleted": "Recept byl smazán",
+            "user-signup": "Registrace uživatele",
+            "data-migrations": "Migrace dat",
+            "data-export": "Export dat",
+            "data-import": "Import dat",
+            "mealplan-entry-created": "Položka jídelníčku byla vytvořena",
+            "mealplan-entry-updated": "Položka jídelníčku byla aktualizována",
+            "mealplan-entry-deleted": "Položka jídelníčku byla smazána",
+            "shopping-list-created": "Nákupní seznam byl vytvořen",
+            "shopping-list-updated": "Nákupní seznam byl aktualizován",
+            "shopping-list-deleted": "Nákupní seznam byl smazán",
+            "cookbook-created": "Kuchařka byla vytvořena",
+            "cookbook-updated": "Kuchařka byla aktualizována",
+            "cookbook-deleted": "Kuchařka byla smazána",
+            "tag-created": "Štítek byl vytvořen",
+            "tag-updated": "Štítek byl aktualizován",
+            "tag-deleted": "Štítek byl smazán",
+            "category-created": "Kategorie byla vytvořen",
+            "category-updated": "Kategorie byla aktualizována",
+            "category-deleted": "Kategorie byla smazána",
+            "label-created": "Popisek byl vytvořen",
+            "label-updated": "Popisek byl aktualizován",
+            "label-deleted": "Popisek byl smazán"
+        },
+        "test-message-body": "Toto je testovací oznámení od Mealie.",
+        "mealplan-entry-created": "Položka jídelníčku na {date} pro {entry_type} byla vytvořena",
+        "mealplan-entry-updated": "Položka jídelníčku na {date} pro {entry_type} byla aktualizována",
+        "mealplan-entry-deleted": "Položka jídelníčku na {date} pro {entry_type} byla smazána",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "rok|roky",
+        "day": "den|dny|dnů",
+        "hour": "hodina|hodiny|hodin",
+        "minute": "minuta|minuty|minut",
+        "second": "sekunda|sekundy|sekund",
+        "millisecond": "millisekunda|millisekundy|millisekund",
+        "microsecond": "mikrosekunda|mikrosekundy|mikrosekund"
+    },
+    "emails": {
+        "password": {
+            "subject": "Zapomenuté heslo Mealie",
+            "header_text": "Zapomenuté heslo",
+            "message_top": "Požádali jste o obnovení hesla.",
+            "message_bottom": "Hesla obnovíte kliknutím na tlačítko výše.",
+            "button_text": "Obnovit heslo"
+        },
+        "invitation": {
+            "subject": "Pozvánka k připojení k Mealie",
+            "header_text": "Jste pozváni!",
+            "message_top": "Byli jste pozváni, abyste se připojili k Mealie.",
+            "message_bottom": "Pro přijetí pozvánky klikněte na tlačítko výše.",
+            "button_text": "Přijmout pozvánku"
+        },
+        "test": {
+            "subject": "Zkušební e-mail z Mealie",
+            "header_text": "Zkušební e-mail",
+            "message_top": "Toto je zkušební email.",
+            "message_bottom": "E-mail otestujete kliknutím na tlačítko výše.",
+            "button_text": "Otevřít Mealie"
+        }
+    }
+}

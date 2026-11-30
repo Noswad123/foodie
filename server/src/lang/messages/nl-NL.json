@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Er is een onverwachte fout opgetreden"
+    },
+    "recipe": {
+        "unique-name-error": "Receptnamen moeten uniek zijn",
+        "recipe-created": "Recept aangemaakt op",
+        "made-this-as-side": "{name} heeft dit gemaakt als bijgerecht",
+        "made-this-for-breakfast": "{name} heeft dit gemaakt als ontbijt",
+        "made-this-for-lunch": "{name} heeft dit gemaakt als lunch",
+        "made-this-for-dinner": "{name} heeft dit gemaakt als diner",
+        "made-this-for-snack": "{name} heeft dit gemaakt als snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} heeft dit gemaakt als nagerecht",
+        "recipe-image-deleted": "Receptafbeelding verwijderd",
+        "recipe-defaults": {
+            "name": "New Recipe"
+        },
+        "servings-text": {
+            "makes": "Maakt",
+            "serves": "Porties",
+            "serving": "Portie",
+            "servings": "Porties",
+            "yield": "Opbrengst",
+            "yields": "Opbrengsten"
+        },
+        "and-amount": "en {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "AI services are not enabled",
+            "ai-request-failed": "The AI provider was unable to complete the request. Please try again",
+            "image-provider-not-enabled": "AI image services are not enabled",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "No recipe was found in the provided source",
+            "no-source": "No content, images, or URL were provided",
+            "provider-returned-nothing": "The AI provider did not return a recipe",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "Unable to read any content from the provided source",
+            "video-download-failed": "Unable to download the video. It may be private, removed, or from an unsupported site"
+        },
+        "create-progress": {
+            "creating-recipe": "Creating recipe...",
+            "creating-recipe-from-transcript-with-ai": "Maak recept van een transcript met AI...",
+            "creating-recipe-from-webpage-data": "Creëren recept van webpaginagegevens...",
+            "downloading-image": "Afbeeldingen downloaden...",
+            "downloading-video": "Video downloaden...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Receptgegevens ophalen...",
+            "fetching-webpage": "Webpagina ophalen...",
+            "organizing-recipe": "Organizing recipe...",
+            "reading-images-with-ai": "Reading images with AI...",
+            "reading-source-with-ai": "Reading source with AI...",
+            "transcribing-audio-with-ai": "Audio met AI transcriberen...",
+            "translating-recipe": "Translating recipe..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Geen recepten die overeenkomen met je regels",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "lunch",
+            "dinner": "dinner",
+            "side": "side",
+            "snack": "snack",
+            "drink": "drink",
+            "dessert": "dessert"
+        }
+    },
+    "user": {
+        "user-updated": "Gebruiker bijgewerkt",
+        "password-updated": "Wachtwoord bijgewerkt",
+        "invalid-current-password": "Ongeldig huidig wachtwoord",
+        "ldap-update-password-unavailable": "Kan het wachtwoord niet bijwerken, de gebruiker wordt beheerd door LDAP"
+    },
+    "group": {
+        "report-deleted": "Rapport verwijderd."
+    },
+    "exceptions": {
+        "permission-denied": "Je hebt geen toestemming om deze actie uit te voeren",
+        "recursive-recipe-link": "Een recept kan niet naar zichzelf verwijzen, direct of indirect",
+        "no-entry-found": "Het opgevraagde is niet gevonden",
+        "rate-limit-error": "The AI provider is rate limiting requests. Please wait a moment and try again",
+        "integrity-error": "Database integriteitsfout",
+        "username-conflict-error": "Deze gebruikersnaam is al in gebruik",
+        "email-conflict-error": "Dit e-mailadres is al in gebruik"
+    },
+    "notifications": {
+        "generic-created": "{name} is aangemaakt",
+        "generic-updated": "{name} is bijgewerkt",
+        "generic-created-with-url": "{name} is aangemaakt, {url}",
+        "generic-updated-with-url": "{name} is bijgewerkt, {url}",
+        "generic-duplicated": "{name} is gekopieerd",
+        "generic-deleted": "{name} is verwijderd",
+        "logged-out": "Uitgelogd",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "jaar|jaren",
+        "day": "dag|dagen",
+        "hour": "uur|uren",
+        "minute": "minuut|minuten",
+        "second": "seconde|seconden",
+        "millisecond": "milliseconde|milliseconden",
+        "microsecond": "microseconde|microseconden"
+    },
+    "emails": {
+        "password": {
+            "subject": "Vergeten wachtwoord van Mealie",
+            "header_text": "Wachtwoord vergeten",
+            "message_top": "Je hebt gevraagd om een reset van je wachtwoord.",
+            "message_bottom": "Klik op de bovenstaande knop om uw wachtwoord te resetten.",
+            "button_text": "Wachtwoord opnieuw instellen"
+        },
+        "invitation": {
+            "subject": "Uitnodiging om mee te doen met Mealie",
+            "header_text": "Je bent uitgenodigd!",
+            "message_top": "Je bent uitgenodigd om mee te doen met Mealie.",
+            "message_bottom": "Klik op de knop hierboven om de uitnodiging te accepteren.",
+            "button_text": "Uitnodiging accepteren"
+        },
+        "test": {
+            "subject": "Test e-mail van Mealie",
+            "header_text": "Test e-mail",
+            "message_top": "Dit is een test e-mail.",
+            "message_bottom": "Klik op de knop hierboven om de e-mail te testen.",
+            "button_text": "Mealie openen"
+        }
+    }
+}

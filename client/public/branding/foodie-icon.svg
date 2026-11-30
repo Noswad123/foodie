@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="foodie-icon-title foodie-icon-desc">
+  <title id="foodie-icon-title">Foodie</title>
+  <desc id="foodie-icon-desc">A golden chicken drumstick with a cream-colored bone and three mint four-point sparkles, on a rounded midnight-blue tile.</desc>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="#142C38" stroke="#294A54" stroke-width="2"/>
+  <g data-part="drumstick">
+    <path data-part="bone" d="M48 74L30 92C24 89 18 93 18 99C18 104 22 108 27 108C27 114 34 117 39 113C43 110 42 105 39 101L57 83Z" fill="#FFF8EA"/>
+    <path data-part="meat" d="M46 90C42 86 41 80 45 74L51 65C45 53 47 42 56 35C62 30 70 29 77 31C83 25 94 27 101 35C111 45 111 58 105 67C102 73 96 77 89 78L71 80L59 91C55 94 50 94 46 90Z" fill="#F4C66A"/>
+    <path d="M61 44C67 38 75 38 81 42" fill="none" stroke="#142C38" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="90" cy="54" rx="2" ry="2" fill="#142C38" opacity="0.16"/>
+  </g>
+  <g data-part="sparkles" fill="#6ED8C3">
+    <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(32 29) scale(1.1)"/>
+    <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(104 18) scale(0.7)"/>
+    <path d="M0 -10L2.735 -2.735L10 0L2.735 2.735L0 10L-2.735 2.735L-10 0L-2.735 -2.735Z" transform="translate(96 98) scale(0.9)"/>
+  </g>
+</svg>

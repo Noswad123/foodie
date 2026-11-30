@@ -1,0 +1,124 @@
+{
+  "name": "foodie-dev",
+  "services": {
+    "init": {
+      "image": "node:26@sha256:438603bbb5cda404b9416f0b5c8026f61501ab911760d861ec28c36b5d675725",
+      "restart": "no",
+      "network_mode": "none",
+      "read_only": true,
+      "environment": {
+        "DEV_UID": "${FOODIE_DEV_UID:-1000}",
+        "DEV_GID": "${FOODIE_DEV_GID:-1000}"
+      },
+      "entrypoint": ["sh", "/dev-init.sh"],
+      "volumes": [
+        {"type": "bind", "source": "./deploy/dev/init.sh", "target": "/dev-init.sh", "read_only": true, "bind": {"create_host_path": false}},
+        "mealie-data:/data",
+        "workspace:/client",
+        "node-modules:/client/node_modules",
+        "nuxt:/client/.nuxt",
+        "output:/client/.output",
+        "toolchain:/toolchain",
+        "cache:/dev-cache"
+      ],
+      "logging": {"driver": "json-file", "options": {"max-size": "10m", "max-file": "3"}}
+    },
+    "mealie": {
+      "image": "ghcr.io/mealie-recipes/mealie:v3.31.0@sha256:97e21ac96e9a8d1ee15aaf558ba3f14998936b9d6f334e40ebb4c6c2127dc12f",
+      "user": "911:911",
+      "restart": "no",
+      "depends_on": {"init": {"condition": "service_completed_successfully"}},
+      "ports": ["127.0.0.1:9926:9000"],
+      "environment": {
+        "ALLOW_SIGNUP": "false",
+        "BASE_URL": "http://127.0.0.1:3000",
+        "HOST": "0.0.0.0",
+        "API_PORT": "9000",
+        "BRANDING_NAME": "Foodie",
+        "BRANDING_LOGO_PATH": "/app/branding/foodie-icon.svg",
+        "THEME_LIGHT_PRIMARY": "#142C38",
+        "THEME_LIGHT_ACCENT": "#6ED8C3",
+        "THEME_LIGHT_SECONDARY": "#F4C66A",
+        "THEME_DARK_PRIMARY": "#6ED8C3",
+        "THEME_DARK_ACCENT": "#6ED8C3",
+        "THEME_DARK_SECONDARY": "#F4C66A"
+      },
+      "volumes": [
+        "mealie-data:/app/data",
+        {"type": "bind", "source": "./branding", "target": "/app/branding", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./server/src/routes/spa/manifest.py", "target": "/opt/mealie/lib/python3.14/site-packages/mealie/routes/spa/manifest.py", "read_only": true, "bind": {"create_host_path": false}}
+      ],
+      "healthcheck": {"test": ["CMD", "/app/healthcheck.sh"], "interval": "10s", "timeout": "5s", "retries": 12, "start_period": "30s"},
+      "logging": {"driver": "json-file", "options": {"max-size": "10m", "max-file": "3"}}
+    },
+    "frontend": {
+      "image": "node:26@sha256:438603bbb5cda404b9416f0b5c8026f61501ab911760d861ec28c36b5d675725",
+      "user": "${FOODIE_DEV_UID:-1000}:${FOODIE_DEV_GID:-1000}",
+      "restart": "no",
+      "read_only": true,
+      "init": true,
+      "working_dir": "/client",
+      "depends_on": {
+        "init": {"condition": "service_completed_successfully"},
+        "mealie": {"condition": "service_healthy"}
+      },
+      "ports": ["127.0.0.1:3000:3000"],
+      "environment": {
+        "API_URL": "http://mealie:9000",
+        "NUXT_API_URL": "http://mealie:9000",
+        "HOST": "0.0.0.0",
+        "PORT": "3000",
+        "CI": "true",
+        "HOME": "/dev-cache/home",
+        "TMPDIR": "/dev-cache/tmp",
+        "XDG_CACHE_HOME": "/dev-cache/xdg",
+        "XDG_RUNTIME_DIR": "/dev-cache/runtime",
+        "npm_config_cache": "/dev-cache/npm",
+        "NUXT_TELEMETRY_DISABLED": "1",
+        "THEME_LIGHT_PRIMARY": "#142C38",
+        "THEME_LIGHT_ACCENT": "#6ED8C3",
+        "THEME_LIGHT_SECONDARY": "#F4C66A",
+        "THEME_DARK_PRIMARY": "#6ED8C3",
+        "THEME_DARK_ACCENT": "#6ED8C3",
+        "THEME_DARK_SECONDARY": "#F4C66A"
+      },
+      "entrypoint": ["sh", "/dev-frontend.sh"],
+      "command": ["dev"],
+      "volumes": [
+        {"type": "bind", "source": "./deploy/dev/frontend.sh", "target": "/dev-frontend.sh", "read_only": true, "bind": {"create_host_path": false}},
+        "workspace:/client",
+        {"type": "bind", "source": "./client/app", "target": "/client/app", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/public", "target": "/client/public", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/server", "target": "/client/server", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/.editorconfig", "target": "/client/.editorconfig", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/.prettierrc", "target": "/client/.prettierrc", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/.nuxtignore", "target": "/client/.nuxtignore", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/eslint-rules", "target": "/client/eslint-rules", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/eslint.config.mjs", "target": "/client/eslint.config.mjs", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/nuxt.config.ts", "target": "/client/nuxt.config.ts", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/package.json", "target": "/client/package.json", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/pnpm-lock.yaml", "target": "/client/pnpm-lock.yaml", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/pnpm-workspace.yaml", "target": "/client/pnpm-workspace.yaml", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/tsconfig.json", "target": "/client/tsconfig.json", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/vitest.config.js", "target": "/client/vitest.config.js", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./client/vuetify.options.js", "target": "/client/vuetify.options.js", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./server/src/repos/seed/resources/units/locales", "target": "/server/src/repos/seed/resources/units/locales", "read_only": true, "bind": {"create_host_path": false}},
+        "node-modules:/client/node_modules",
+        "nuxt:/client/.nuxt",
+        "output:/client/.output",
+        "toolchain:/toolchain",
+        "cache:/dev-cache"
+      ],
+      "logging": {"driver": "json-file", "options": {"max-size": "10m", "max-file": "3"}}
+    }
+  },
+  "volumes": {
+    "mealie-data": {"name": "foodie-dev_mealie-data"},
+    "workspace": {"name": "foodie-dev_workspace"},
+    "node-modules": {"name": "foodie-dev_node-modules"},
+    "nuxt": {"name": "foodie-dev_nuxt"},
+    "output": {"name": "foodie-dev_output"},
+    "toolchain": {"name": "foodie-dev_toolchain"},
+    "cache": {"name": "foodie-dev_cache"}
+  }
+}

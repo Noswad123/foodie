@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Ocorreu un erro inesperado"
+    },
+    "recipe": {
+        "unique-name-error": "Os nomes de receitas deven ser únicos",
+        "recipe-created": "Receita creada",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "Recipe image deleted",
+        "recipe-defaults": {
+            "name": "New Recipe"
+        },
+        "servings-text": {
+            "makes": "Fai",
+            "serves": "Serve",
+            "serving": "Porción",
+            "servings": "Porcións",
+            "yield": "Rendimento",
+            "yields": "Rendimentos"
+        },
+        "and-amount": "and {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "AI services are not enabled",
+            "ai-request-failed": "The AI provider was unable to complete the request. Please try again",
+            "image-provider-not-enabled": "AI image services are not enabled",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "No recipe was found in the provided source",
+            "no-source": "No content, images, or URL were provided",
+            "provider-returned-nothing": "The AI provider did not return a recipe",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "Unable to read any content from the provided source",
+            "video-download-failed": "Unable to download the video. It may be private, removed, or from an unsupported site"
+        },
+        "create-progress": {
+            "creating-recipe": "Creating recipe...",
+            "creating-recipe-from-transcript-with-ai": "Creating recipe from transcript with AI...",
+            "creating-recipe-from-webpage-data": "Creating recipe from webpage data...",
+            "downloading-image": "Downloading image...",
+            "downloading-video": "Downloading video...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Extracting recipe data...",
+            "fetching-webpage": "Fetching webpage...",
+            "organizing-recipe": "Organizing recipe...",
+            "reading-images-with-ai": "Reading images with AI...",
+            "reading-source-with-ai": "Reading source with AI...",
+            "transcribing-audio-with-ai": "Transcribing audio with AI...",
+            "translating-recipe": "Translating recipe..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Nengunha receita corresponde às suas regras",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "lunch",
+            "dinner": "dinner",
+            "side": "side",
+            "snack": "snack",
+            "drink": "drink",
+            "dessert": "dessert"
+        }
+    },
+    "user": {
+        "user-updated": "Usuario atualizado",
+        "password-updated": "Seña atualizada",
+        "invalid-current-password": "Seña atual inválida",
+        "ldap-update-password-unavailable": "Imposível atualizar a seña, o usuario é controlado por LDAP"
+    },
+    "group": {
+        "report-deleted": "Relatorio eliminado."
+    },
+    "exceptions": {
+        "permission-denied": "You do not have permission to perform this action",
+        "recursive-recipe-link": "A recipe cannot reference itself, either directly or indirectly",
+        "no-entry-found": "O recurso solicitado non foi encontrado",
+        "rate-limit-error": "The AI provider is rate limiting requests. Please wait a moment and try again",
+        "integrity-error": "Erro de integridade da base de datos",
+        "username-conflict-error": "Este nome de usuario xa está en uso",
+        "email-conflict-error": "Este e-mail xa está a ser utilizado"
+    },
+    "notifications": {
+        "generic-created": "{name} creado",
+        "generic-updated": "{name} atualizado",
+        "generic-created-with-url": "{name} foi creado, {url}",
+        "generic-updated-with-url": "{name} foi atualizado, {url}",
+        "generic-duplicated": "{name} foi duplicado",
+        "generic-deleted": "{name} foi eliminado",
+        "logged-out": "Logged out",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "ano|anos",
+        "day": "dia|dias",
+        "hour": "hora|horas",
+        "minute": "minuto|minutos",
+        "second": "segundo|segundos",
+        "millisecond": "milisegundo|milisegundos",
+        "microsecond": "microsegundo|microsegundos"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie Esqueceuse da Seña",
+            "header_text": "Esquecin a miña seña",
+            "message_top": "Solicitou a reposición da sua seña.",
+            "message_bottom": "Clique no boton acima para redefinir a sua seña.",
+            "button_text": "Redefinir Seña"
+        },
+        "invitation": {
+            "subject": "Convite para aderirse ao Mealie",
+            "header_text": "Está convidado!",
+            "message_top": "Foi convidado para aderirse ao Mealie.",
+            "message_bottom": "Clique no botón acima para aceptar o convite.",
+            "button_text": "Aceptar Convite"
+        },
+        "test": {
+            "subject": "Email de Prova do Mealie",
+            "header_text": "Email de Prova",
+            "message_top": "Este é un email de prova.",
+            "message_bottom": "Clique no botón acima para provar o email.",
+            "button_text": "Abrir o Mealie"
+        }
+    }
+}

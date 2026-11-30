@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Radās neparedzēta kļūda"
+    },
+    "recipe": {
+        "unique-name-error": "Receptes nosaukums nevar atkārtoties",
+        "recipe-created": "Recepte izveidota",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "Receptes attēls dzēsts",
+        "recipe-defaults": {
+            "name": "New Recipe"
+        },
+        "servings-text": {
+            "makes": "Makes",
+            "serves": "Serves",
+            "serving": "Porcija",
+            "servings": "Porcijas",
+            "yield": "Rezultāts",
+            "yields": "Rezultāts"
+        },
+        "and-amount": "un {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "AI pakalpojumi nav ieslēgti",
+            "ai-request-failed": "Mākslīgā intelekta pakalpojuma sniedzējs nevarēja izpildīt pieprasījumu. Lūdzu, mēģiniet vēlreiz",
+            "image-provider-not-enabled": "AI attēlu pakalpojumi nav ieslēgti",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "Norādītajā avotā netika atrasta neviena recepte",
+            "no-source": "Netika norādīts ne saturs, ne attēli, ne URL",
+            "provider-returned-nothing": "Mākslīgā intelekta pakalpojumu sniedzējs neatsūtīja recepti",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "Nav iespējams nolasīt nekādu saturu no norādītā avota",
+            "video-download-failed": "Video nevar lejupielādēt. Iespējams, tas ir privāts, ir dzēsts vai atrodas vietnē, kas netiek atbalstīta"
+        },
+        "create-progress": {
+            "creating-recipe": "Veido recepti...",
+            "creating-recipe-from-transcript-with-ai": "Creating recipe from transcript with AI...",
+            "creating-recipe-from-webpage-data": "Creating recipe from webpage data...",
+            "downloading-image": "Lejupielādē attēlu...",
+            "downloading-video": "Lejupielādē video...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Extracting recipe data...",
+            "fetching-webpage": "Fetching webpage...",
+            "organizing-recipe": "Organizing recipe...",
+            "reading-images-with-ai": "Reading images with AI...",
+            "reading-source-with-ai": "Reading source with AI...",
+            "transcribing-audio-with-ai": "Transcribing audio with AI...",
+            "translating-recipe": "Tulko recepti..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Neviena recepte neatbilst jūsu noteikumiem",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "lunch",
+            "dinner": "dinner",
+            "side": "side",
+            "snack": "snack",
+            "drink": "drink",
+            "dessert": "dessert"
+        }
+    },
+    "user": {
+        "user-updated": "Lietotājs atjaunināts",
+        "password-updated": "Parole atjaunināta",
+        "invalid-current-password": "Nederīga pašreizējā parole",
+        "ldap-update-password-unavailable": "Nevar atjaunināt paroli, lietotāju kontrolē LDAP"
+    },
+    "group": {
+        "report-deleted": "Pārskats izdzēsts."
+    },
+    "exceptions": {
+        "permission-denied": "You do not have permission to perform this action",
+        "recursive-recipe-link": "Recepte nevar atsaukties uz sevi pašu, ne tieši, ne netieši",
+        "no-entry-found": "Pieprasītais resurss netika atrasts",
+        "rate-limit-error": "The AI provider is rate limiting requests. Please wait a moment and try again",
+        "integrity-error": "Datu bāzes integritātes kļūda",
+        "username-conflict-error": "Šis lietotājvārds jau ir aizņemts",
+        "email-conflict-error": "Šis e-pasts jau tiek izmantots"
+    },
+    "notifications": {
+        "generic-created": "{name} tika izveidots",
+        "generic-updated": "{name} tika atjaunots",
+        "generic-created-with-url": "{name} tika izveidots, {url}",
+        "generic-updated-with-url": "{name} tika atjaunots, {url}",
+        "generic-duplicated": "{name} tika dublicēts",
+        "generic-deleted": "{name} tika dzēsts",
+        "logged-out": "Logged out",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "gads|gadi",
+        "day": "diena|dienas",
+        "hour": "stunda|stundas",
+        "minute": "minūte|minūtes",
+        "second": "sekunde|sekundes",
+        "millisecond": "milisekunde|milisekundes",
+        "microsecond": "mikrosekunde|mikrosekundes"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie Aizmirsi Paroli",
+            "header_text": "Aizmirsi Paroli",
+            "message_top": "Jūs esat pieprasījis paroles atiestatīšanu.",
+            "message_bottom": "Lūdzu, noklikšķiniet uz augstāk esošās pogas, lai atiestatītu savu paroli.",
+            "button_text": "Atiestatīt paroli"
+        },
+        "invitation": {
+            "subject": "Aicinājums pievienoties Mealie",
+            "header_text": "Jūs esat uzaicināts!",
+            "message_top": "Jūs esat uzaicināts pievienoties Mealie.",
+            "message_bottom": "Lūdzu, noklikšķiniet uz pogas augstāk, lai pieņemtu ielūgumu.",
+            "button_text": "Pieņemt ielūgumu"
+        },
+        "test": {
+            "subject": "Mealie testa e-pasts",
+            "header_text": "Testa e-pasts",
+            "message_top": "Šis ir testa e-pasts.",
+            "message_bottom": "Lūdzu, noklikšķiniet uz augstāk esošās pogas, lai pārbaudītu e-pastu.",
+            "button_text": "Atvērt Mealie"
+        }
+    }
+}

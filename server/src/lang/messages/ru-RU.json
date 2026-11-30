@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Произошла непредвиденная ошибка"
+    },
+    "recipe": {
+        "unique-name-error": "Название рецепта должно быть уникальным",
+        "recipe-created": "Рецепт создан",
+        "made-this-as-side": "{name} приготовил это на гарнир",
+        "made-this-for-breakfast": "{name} приготовил это на завтрак",
+        "made-this-for-lunch": "{name} приготовил это на обед",
+        "made-this-for-dinner": "{name} приготовил это на ужин",
+        "made-this-for-snack": "{name} приготовил это на закуску",
+        "made-this-for-drink": "{name} приготовил это как напиток",
+        "made-this-for-dessert": "{name} приготовил это на десерт",
+        "recipe-image-deleted": "Фото рецепта удалено",
+        "recipe-defaults": {
+            "name": "Новый рецепт"
+        },
+        "servings-text": {
+            "makes": "Получается",
+            "serves": "Количество порций",
+            "serving": "Порция",
+            "servings": "Порций",
+            "yield": "Количество порций",
+            "yields": "Количество порций"
+        },
+        "and-amount": "и {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "ИИ сервисы выключены",
+            "ai-request-failed": "Провайдер ИИ не смог выполнить запрос. Пожалуйста, попробуйте еще раз",
+            "image-provider-not-enabled": "ИИ службы изображений выключены",
+            "invalid-mealie-export": "Похоже, это рецепт, экспортированный из Mealie, но его не удалось импортировать",
+            "no-recipe-found": "Рецепт не найден в указанном источнике",
+            "no-source": "Нет содержимого, изображений или URL-адреса",
+            "provider-returned-nothing": "Провайдер ИИ не вернул рецепт",
+            "unknown-error": "Что-то пошло не так при создании рецепта. Пожалуйста, попробуйте еще раз",
+            "unreadable-source": "Не удалось прочитать содержимое из предоставленного источника",
+            "video-download-failed": "Не удается загрузить видео. Оно может быть приватным, удаленным или с неподдерживаемого сайта"
+        },
+        "create-progress": {
+            "creating-recipe": "Создание рецепта...",
+            "creating-recipe-from-transcript-with-ai": "Создание рецепта из транскрипции с ИИ...",
+            "creating-recipe-from-webpage-data": "Создание рецепта из данных веб-страницы...",
+            "downloading-image": "Загрузка изображения...",
+            "downloading-video": "Загрузка видео...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Извлечение данных рецепта...",
+            "fetching-webpage": "Загрузка веб-страницы...",
+            "organizing-recipe": "Организация рецепта...",
+            "reading-images-with-ai": "Чтение изображений с помощью ИИ...",
+            "reading-source-with-ai": "Чтение источника с помощью ИИ...",
+            "transcribing-audio-with-ai": "Преобразование звука с AI...",
+            "translating-recipe": "Перевод рецепта..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Нет рецептов, соответствующих вашим правилам",
+        "entry-type": {
+            "breakfast": "завтрак",
+            "lunch": "обед",
+            "dinner": "ужин",
+            "side": "перекус",
+            "snack": "закуска",
+            "drink": "напиток",
+            "dessert": "десерт"
+        }
+    },
+    "user": {
+        "user-updated": "Профиль пользователя обновлен",
+        "password-updated": "Пароль обновлен",
+        "invalid-current-password": "Неправильный текущий пароль",
+        "ldap-update-password-unavailable": "Не удается обновить пароль, профиль пользователя управляется LDAP"
+    },
+    "group": {
+        "report-deleted": "Отчет удален"
+    },
+    "exceptions": {
+        "permission-denied": "У вас нет прав для выполнения этого действия",
+        "recursive-recipe-link": "Рецепт не может ссылаться на себя ни напрямую, ни косвенно",
+        "no-entry-found": "Запрашиваемый ресурс не найден",
+        "rate-limit-error": "Провайдер ИИ имеет ограничение трафика. Пожалуйста, повторите попытку позже",
+        "integrity-error": "Ошибка целостности базы данных",
+        "username-conflict-error": "Имя пользователя уже занято",
+        "email-conflict-error": "E-mail уже используется"
+    },
+    "notifications": {
+        "generic-created": "{name} Создан",
+        "generic-updated": "{name} Обновлён",
+        "generic-created-with-url": "{name} Создан, {url}",
+        "generic-updated-with-url": "{name} Обновлен, {url}",
+        "generic-duplicated": "Копия {name} создана",
+        "generic-deleted": "{name} Удален",
+        "logged-out": "Вы вышли из системы",
+        "event-title": {
+            "test-message": "Тестовое сообщение",
+            "webhook-task": "Задача вебхука",
+            "recipe-created": "Рецепт создан",
+            "recipe-updated": "Рецепт обновлен",
+            "recipe-deleted": "Рецепт удален",
+            "user-signup": "Регистрация пользователя",
+            "data-migrations": "Перенос данных",
+            "data-export": "Экспорт данных",
+            "data-import": "Импорт данных",
+            "mealplan-entry-created": "Запись плана питания создана",
+            "mealplan-entry-updated": "Запись плана питания обновлена",
+            "mealplan-entry-deleted": "Запись плана питания удалена",
+            "shopping-list-created": "Список покупок создан",
+            "shopping-list-updated": "Список покупок обновлен",
+            "shopping-list-deleted": "Список покупок удален",
+            "cookbook-created": "Книга рецептов создана",
+            "cookbook-updated": "Книга рецептов обновлена",
+            "cookbook-deleted": "Книга рецептов удалена",
+            "tag-created": "Тег создан",
+            "tag-updated": "Тег обновлен",
+            "tag-deleted": "Тег удален",
+            "category-created": "Категория создана",
+            "category-updated": "Категория обновлена",
+            "category-deleted": "Категория удалена",
+            "label-created": "Метка создана",
+            "label-updated": "Метка обновлена",
+            "label-deleted": "Метка удалена"
+        },
+        "test-message-body": "Это тестовое уведомление от Mealie.",
+        "mealplan-entry-created": "Запись плана питания создана на {date} для {entry_type}",
+        "mealplan-entry-updated": "Запись плана питания на {date} для {entry_type} обновлена",
+        "mealplan-entry-deleted": "Запись плана питания удалена на {date} для {entry_type}",
+        "mealplan-range-entry-created": "Запись плана питания создана на период с {date} по {end_date} для {entry_type}",
+        "mealplan-range-entry-updated": "Запись плана питания обновлена на период с {date} по {end_date} для {entry_type}",
+        "mealplan-range-entry-deleted": "Запись плана питания удалена на период с {date} по {end_date} для {entry_type}"
+    },
+    "datetime": {
+        "year": "Год|лет",
+        "day": "День|дней",
+        "hour": "Час|часов",
+        "minute": "Минута|минут",
+        "second": "Секунда|секунд",
+        "millisecond": "Миллисекунда|миллисекунд",
+        "microsecond": "Микросекунда|микросекунд"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie забыла ваш пароль",
+            "header_text": "Забыл пароль",
+            "message_top": "Вы запросили сброс пароля",
+            "message_bottom": "Пожалуйста, нажмите на кнопку снизу для сброса пароля",
+            "button_text": "Сбросить пароль"
+        },
+        "invitation": {
+            "subject": "Приглашение в Mealie",
+            "header_text": "Вы приглашены!",
+            "message_top": "Вас пригласили присоединиться к Mealie.",
+            "message_bottom": "Пожалуйста, нажмите на кнопку выше, чтобы принять приглашение.",
+            "button_text": "Принять приглашение"
+        },
+        "test": {
+            "subject": "Тестовое письмо Mealie",
+            "header_text": "Тестовое письмо",
+            "message_top": "Это тестовое письмо.",
+            "message_bottom": "Пожалуйста, нажмите на кнопку сверху, чтобы протестировать эл. Почту.",
+            "button_text": "Открыть Mealie"
+        }
+    }
+}

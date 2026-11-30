@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Došlo je do neočekivane pogreške"
+    },
+    "recipe": {
+        "unique-name-error": "Naziv recepta mora imati jedinstveno ime",
+        "recipe-created": "Kreiran novi recept",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "Slika recepta obrisana",
+        "recipe-defaults": {
+            "name": "Novi recept"
+        },
+        "servings-text": {
+            "makes": "Priprema",
+            "serves": "Porcija",
+            "serving": "Porcija",
+            "servings": "Porcije",
+            "yield": "Količina",
+            "yields": "Priprema"
+        },
+        "and-amount": "i {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "AI services are not enabled",
+            "ai-request-failed": "The AI provider was unable to complete the request. Please try again",
+            "image-provider-not-enabled": "AI image services are not enabled",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "No recipe was found in the provided source",
+            "no-source": "No content, images, or URL were provided",
+            "provider-returned-nothing": "The AI provider did not return a recipe",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "Unable to read any content from the provided source",
+            "video-download-failed": "Unable to download the video. It may be private, removed, or from an unsupported site"
+        },
+        "create-progress": {
+            "creating-recipe": "Creating recipe...",
+            "creating-recipe-from-transcript-with-ai": "Izrada recepta iz transkripta pomoću AI-ja...",
+            "creating-recipe-from-webpage-data": "Izrada recepta iz podataka s web-stranice...",
+            "downloading-image": "Preuzimam sliku...",
+            "downloading-video": "Preuzimam video...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Izdvajanje podataka o receptu...",
+            "fetching-webpage": "Preuzimanje web-stranice...",
+            "organizing-recipe": "Organizing recipe...",
+            "reading-images-with-ai": "Reading images with AI...",
+            "reading-source-with-ai": "Reading source with AI...",
+            "transcribing-audio-with-ai": "Transkripcija zvuka pomoću AI-ja...",
+            "translating-recipe": "Translating recipe..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Nema recepata koji odgovaraju vašim pravilima",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "ručak",
+            "dinner": "večera",
+            "side": "prilog",
+            "snack": "grickalica",
+            "drink": "piće",
+            "dessert": "desert"
+        }
+    },
+    "user": {
+        "user-updated": "Korisnik je ažuriran",
+        "password-updated": "Lozinka ažurirana",
+        "invalid-current-password": "Lozinka neispravna",
+        "ldap-update-password-unavailable": "Nije moguće ažurirati lozinku, korisnik je pod kontrolom LDAP sustava"
+    },
+    "group": {
+        "report-deleted": "Izvješće je obrisano."
+    },
+    "exceptions": {
+        "permission-denied": "You do not have permission to perform this action",
+        "recursive-recipe-link": "Recept ne može upućivati sam na sebe, ni izravno ni neizravno.",
+        "no-entry-found": "Traženi izvor nije pronađen",
+        "rate-limit-error": "The AI provider is rate limiting requests. Please wait a moment and try again",
+        "integrity-error": "Greška integriteta baze podataka",
+        "username-conflict-error": "Ovo korisničko ime je već u upotrebi",
+        "email-conflict-error": "Ovaj račun e-pošte se već koristi"
+    },
+    "notifications": {
+        "generic-created": "{name} je kreiran",
+        "generic-updated": "{name} je ažuriran",
+        "generic-created-with-url": "{name} je kreiran, {url}",
+        "generic-updated-with-url": "{name} je ažuriran, {url}",
+        "generic-duplicated": "{name} je dupliciran",
+        "generic-deleted": "{name} je obrisan",
+        "logged-out": "Odjavljeni",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "godina|godine",
+        "day": "dan|dani",
+        "hour": "sat|sati",
+        "minute": "minuta|minute",
+        "second": "sekunda|sekunde",
+        "millisecond": "milisekunda|milisekundi",
+        "microsecond": "mikrosekunda|mikrosekundi"
+    },
+    "emails": {
+        "password": {
+            "subject": "Zaboravljena lozinka - Mealie",
+            "header_text": "Zaboravljena lozinka",
+            "message_top": "Zatražili ste ponovno postavljanje lozinke.",
+            "message_bottom": "Kliknite na gumb iznad kako biste ponovno postavili svoju lozinku.",
+            "button_text": "Ponovno postavi lozinku"
+        },
+        "invitation": {
+            "subject": "Pozivnica za Mealie",
+            "header_text": "Pozvani ste!",
+            "message_top": "Pozvani ste da nam se pridružite na Mealie.",
+            "message_bottom": "Molim Vas, kliknite na gumb iznad kako biste prihvatili pozivnicu.",
+            "button_text": "Prihvati Pozivnicu"
+        },
+        "test": {
+            "subject": "Probna poruka aplikacije Mealie",
+            "header_text": "Probna poruka e-pošte",
+            "message_top": "Ovo je probna poruka e-pošte.",
+            "message_bottom": "Kliknite gumb iznad kako biste poslali probnu poruku e-pošte.",
+            "button_text": "Otvori Mealie"
+        }
+    }
+}

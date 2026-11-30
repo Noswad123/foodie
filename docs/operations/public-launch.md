@@ -1,8 +1,15 @@
 # Publish foodie.jamal-dawson.com
 
-Launch the restored, pinned upstream Mealie deployment first. Do not build the
-fork, update image versions, rerun bootstrap/restore, or alter the existing Cloud
-Run website as part of this change. The approved Foodie artwork remains separate.
+This first-publication reference describes DNS/Caddy activation, already reported
+successful. Foodie's identity is also user-confirmed deployed; do not repeat this
+procedure. For subsequent releases use the [developer workflow](developer-workflow.md);
+the [identity rollout runbook](identity-rollout.md) preserves original provenance.
+
+The original first-launch sequence activated the restored, pinned upstream Mealie
+deployment before identity cutover. Do not rebuild source, update image versions,
+rerun bootstrap/restore or alter the existing Cloud Run website to repeat it.
+Current source is ordinary `client/` and `server/` files in the parent repository;
+see [source boundaries](../architecture/source-layout.md).
 
 ## Preconditions
 
@@ -70,7 +77,9 @@ issuance; DNS/ACME validation may need additional time.
 Open `https://foodie.jamal-dawson.com` without the local tunnel. Verify a trusted
 certificate, HTTP-to-HTTPS redirect, original-account login, private recipes and
 signup prohibition. A signed-out session must not reveal private recipe content.
-The interface may still say Mealie: product rebranding is deliberately deferred.
+Foodie branding/source availability is now user-confirmed with reported public
+checks; that does not prove private VM receipt/data-audit acceptance or all
+account/browser checks. Keep those follow-ups in the launch plan.
 
 If TLS fails after propagation, inspect bounded operational logs on the VM:
 

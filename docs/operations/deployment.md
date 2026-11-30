@@ -2,25 +2,35 @@
 
 ## Overview
 
-Local and cloud Compose configurations currently run upstream Mealie v3.31.0.
-They do not deploy fork source or a Foodie-branded image. The root
+Local fallback and cloud bootstrap Compose templates select upstream Mealie
+v3.31.0; they do not describe the installed cloud identity image. The root
 `docker-compose.yml` belongs to the unchanged legacy Go/PostgreSQL stack: it
 contains default development credentials, PostgreSQL 16 and public port bindings.
 Never select it for Mealie.
+
+Foodie is user-confirmed deployed, with reported public branding/source checks,
+not a private VM receipt/data-audit verification. Use the
+[developer and release workflow](developer-workflow.md) for isolated HMR and
+subsequent app-only releases; the [identity rollout runbook](identity-rollout.md)
+preserves original provenance. Do not rerun bootstrap or first-launch DNS steps.
+The active source is ordinary `client/` and `server/src/` in one repository;
+the backend's installed Python namespace stays `mealie`. Archived upstream
+configuration is not active parent CI/tooling. See the canonical
+[source layout](../architecture/source-layout.md).
 
 ## API / Interfaces
 
 | Installation | Compose identity | Persistent recipe volume | Access |
 | --- | --- | --- | --- |
 | Local | `foodie`, `deploy/local/compose.yaml` | `foodie_mealie-data` | `127.0.0.1:9925` |
-| Cloud | `foodie-cloud`, installed `/opt/foodie/compose.yaml` | `foodie-cloud_mealie-data` | VM `127.0.0.1:9925` until public gate |
+| Cloud | `foodie-cloud`, installed `/opt/foodie/compose.yaml` | `foodie-cloud_mealie-data` | App VM `127.0.0.1:9925`; public HTTPS through Caddy |
 
 Local restart policy is `no`, signup is disabled, and SQLite data is mounted at
 `/app/data`. Always use the explicit local project and file selection below.
 Cloud source configuration is under `deploy/gcloud/`; editing it does not update
 the already installed `/opt/foodie` files.
 
-Cloud image pins (authoritative configuration: `deploy/gcloud/compose.yaml`):
+Cloud bootstrap image pins (`deploy/gcloud/compose.yaml`, not the installed app image):
 
 - Mealie `v3.31.0@sha256:97e21ac96e9a8d1ee15aaf558ba3f14998936b9d6f334e40ebb4c6c2127dc12f`
 - Caddy `2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0`
@@ -41,16 +51,20 @@ It does not restore data, change DNS or enable Caddy. This is a bootstrap instal
 
 - Preserve project/volume names during maintenance. Do not use `down -v`, remove
   volumes or initialize a replacement volume to fix login or upgrade problems.
-- Caddy is behind the `public` profile. Do not activate it before launch gates pass.
-  Only its fixed container address is trusted for forwarding headers.
+- Caddy is behind the `public` profile and already serves public HTTPS as reported.
+  Keep it running during identity cutover. Only its fixed container address is
+  trusted for forwarding headers.
 - The existing cloud restore succeeded per the user's report. Do not restore it again
   merely because bootstrap's final message says a new installation needs a restore.
 - A 768 MiB Mealie cap and 1 GiB VM do not establish peak-load safety. Build images
-  elsewhere; the build helper requires at least 4 GiB Docker memory for `--build`.
-  No build has been run and the helper never pushes or deploys.
+  with app compilation elsewhere; the strict full-source helper requires at least
+  4 GiB Docker memory for `--build` and that full build has not been run. The
+  separate identity build completed off the VM. Only tiny cached-base COPY-only
+  assembly is permitted on the VM by the identity operator; no frontend/wheel compile.
 - Configuration checks and offline helper tests prove neither a full upstream
-  Mealie build nor cloud deployment success. See the dated consolidation record
-  for the root test results and their scope.
+  Mealie build nor cloud deployment success. See the
+  [identity release record](../changelog/2026-11-29-identity-release.md) for newer
+  scoped validation; historical consolidation evidence remains historical.
 
 ## Example usage
 

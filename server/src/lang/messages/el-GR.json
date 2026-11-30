@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Προέκυψε ένα απρόσμενο σφάλμα"
+    },
+    "recipe": {
+        "unique-name-error": "Τα ονόματα συνταγών πρέπει να είναι μοναδικά",
+        "recipe-created": "Η συνταγή δημιουργήθηκε",
+        "made-this-as-side": "Ο/η {name} έφτιαξε αυτό για συνοδευτικό",
+        "made-this-for-breakfast": "Ο/η {name} έφτιαξε αυτό για πρωινό",
+        "made-this-for-lunch": "Ο/η {name} έφτιαξε αυτό για μεσημεριανό",
+        "made-this-for-dinner": "Ο/η {name} έφτιαξε αυτό για βραδινό",
+        "made-this-for-snack": "Ο/η {name} έφτιαξε αυτό για σνακ",
+        "made-this-for-drink": "Ο/η {name} έφτιαξε αυτό για ποτό",
+        "made-this-for-dessert": "Ο/η {name} έφτιαξε αυτό για επιδόρπιο",
+        "recipe-image-deleted": "Η εικόνα συνταγής διαγράφηκε",
+        "recipe-defaults": {
+            "name": "Νέα συνταγή"
+        },
+        "servings-text": {
+            "makes": "Παράγει",
+            "serves": "Μερίδες",
+            "serving": "Μερίδα",
+            "servings": "Μερίδες",
+            "yield": "Ποσότητα",
+            "yields": "Ποσότητα"
+        },
+        "and-amount": "και {amount}",
+        "pdf": {
+            "cookbook": "Βιβλίο μαγειρικής",
+            "contents": "Περιεχόμενα",
+            "ingredients": "Συστατικά",
+            "instructions": "Οδηγίες",
+            "notes": "Σημειώσεις",
+            "prep-time": "Προετοιμασία",
+            "cook-time": "Μαγείρεμα",
+            "total-time": "Σύνολο"
+        },
+        "import-errors": {
+            "ai-not-enabled": "Οι υπηρεσίες τεχνητής νοημοσύνης δεν είναι ενεργοποιημένες",
+            "ai-request-failed": "Ο πάροχος AI δεν ήταν σε θέση να ολοκληρώσει το αίτημα. Παρακαλώ δοκιμάστε ξανά",
+            "image-provider-not-enabled": "Οι υπηρεσίες εικόνας τεχνητής νοημοσύνης δεν είναι ενεργοποιημένες",
+            "invalid-mealie-export": "Αυτό μοιάζει με μια συνταγή που εξάχθηκε από το Mealie, αλλά δεν ήταν δυνατό να εισαχθεί",
+            "no-recipe-found": "Δεν βρέθηκε συνταγή στην παρεχόμενη πηγή",
+            "no-source": "Δεν δόθηκε περιεχόμενο, εικόνες ή διεύθυνση URL",
+            "provider-returned-nothing": "Ο πάροχος τεχνητής νοημοσύνης δεν επέστρεψε κάποια συνταγή",
+            "unknown-error": "Κάτι πήγε στραβά κατά τη δημιουργία της συνταγής. Παρακαλώ προσπαθήστε ξανά",
+            "unreadable-source": "Δεν είναι δυνατή η ανάγνωση οποιουδήποτε περιεχομένου από την παρεχόμενη πηγή",
+            "video-download-failed": "Δεν είναι δυνατή η λήψη του βίντεο. Μπορεί να είναι ιδιωτικό, να έχει διαγραφεί ή να προέρχεται από μια μη υποστηριζόμενη ιστοσελίδα"
+        },
+        "create-progress": {
+            "creating-recipe": "Δημιουργία συνταγής...",
+            "creating-recipe-from-transcript-with-ai": "Δημιουργία συνταγής από απομαγνητοφώνηση με AI...",
+            "creating-recipe-from-webpage-data": "Δημιουργία συνταγής από δεδομένα ιστοσελίδας...",
+            "downloading-image": "Λήψη εικόνας...",
+            "downloading-video": "Λήψη βίντεο...",
+            "enriching-instructions": "Προσθήκη λεπτομερειών βήματος...",
+            "extracting-recipe-data": "Εξαγωγή δεδομένων συνταγής...",
+            "fetching-webpage": "Λήψη ιστοσελίδας...",
+            "organizing-recipe": "Οργάνωση συνταγής...",
+            "reading-images-with-ai": "Ανάγνωση εικόνων με AI...",
+            "reading-source-with-ai": "Ανάγνωση πηγής με AI...",
+            "transcribing-audio-with-ai": "Μεταγραφή ήχου με AI...",
+            "translating-recipe": "Μετάφραση συνταγής..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Καμία συνταγή δεν ταιριάζει στα κριτήρια αναζήτησης",
+        "entry-type": {
+            "breakfast": "πρωινό",
+            "lunch": "μεσημεριανό",
+            "dinner": "βραδινό",
+            "side": "συνοδευτικό",
+            "snack": "σνακ",
+            "drink": "ποτό",
+            "dessert": "επιδόρπιο"
+        }
+    },
+    "user": {
+        "user-updated": "Ο χρήστης ενημερώθηκε",
+        "password-updated": "Ο κωδικός πρόσβασης ενημερώθηκε",
+        "invalid-current-password": "Μη έγκυρος κωδικός πρόσβασης",
+        "ldap-update-password-unavailable": "Αδυναμία ενημέρωσης του κωδικού πρόσβασης, ο χρήστης ελέγχεται από LDAP"
+    },
+    "group": {
+        "report-deleted": "Η αναφορά διαγράφηκε."
+    },
+    "exceptions": {
+        "permission-denied": "Δεν έχετε δικαιώματα για την εκτέλεση αυτής της ενέργειας",
+        "recursive-recipe-link": "Μια συνταγή δεν μπορεί να αναφερθεί στον εαυτό της, είτε άμεσα είτε έμμεσα",
+        "no-entry-found": "Η σελίδα που ζητήσατε δε βρέθηκε",
+        "rate-limit-error": "Ο πάροχος τεχνητής νοημοσύνης αξιολογεί τα αιτήματα περιορισμού. Παρακαλώ περιμένετε ένα λεπτό και προσπαθήστε ξανά",
+        "integrity-error": "Σφάλμα ακεραιότητας βάσης δεδομένων",
+        "username-conflict-error": "Το όνομα χρήστη χρησιμοποιείται ήδη",
+        "email-conflict-error": "Αυτό το email χρησιμοποιείται ήδη"
+    },
+    "notifications": {
+        "generic-created": "Δημιουργήθηκε το {name}",
+        "generic-updated": "Ενημερώθηκε το {name}",
+        "generic-created-with-url": "Το {name} δημιουργήθηκε, {url}",
+        "generic-updated-with-url": "Το {name} ενημερώθηκε, {url}",
+        "generic-duplicated": "Δημιουργήθηκε αντίγραφο του {name}",
+        "generic-deleted": "Το {name} διαγράφηκε",
+        "logged-out": "Αποσυνδεδεμένος",
+        "event-title": {
+            "test-message": "Δοκιμαστικό μήνυμα",
+            "webhook-task": "Εργασία Webhook",
+            "recipe-created": "Η συνταγή δημιουργήθηκε",
+            "recipe-updated": "Η συνταγή ενημερώθηκε",
+            "recipe-deleted": "Η συνταγή διαγράφηκε",
+            "user-signup": "Εγγραφή χρήστη",
+            "data-migrations": "Μετεγκατάσταση δεδομένων",
+            "data-export": "Εξαγωγή δεδομένων",
+            "data-import": "Εισαγωγή δεδομένων",
+            "mealplan-entry-created": "Δημιουργήθηκε καταχώρηση προγράμματος γευμάτων",
+            "mealplan-entry-updated": "Ενημερώθηκε καταχώρηση προγράμματος γευμάτων",
+            "mealplan-entry-deleted": "Διαγράφτηκε καταχώρηση προγράμματος γευμάτων",
+            "shopping-list-created": "Δημιουργήθηκε λίστα για ψώνια",
+            "shopping-list-updated": "Ενημερώθηκε λίστα για ψώνια",
+            "shopping-list-deleted": "Διαγράφτηκε λίστα για ψώνια",
+            "cookbook-created": "Δημιουργήθηκε βιβλίο μαγειρικής",
+            "cookbook-updated": "Ενημερώθηκε βιβλίο μαγειρικής",
+            "cookbook-deleted": "Διαγράφτηκε βιβλίο μαγειρικής",
+            "tag-created": "Δημιουργήθηκε ετικέτα συνταγής",
+            "tag-updated": "Ενημερώθηκε ετικέτα συνταγής",
+            "tag-deleted": "Διαγράφτηκε ετικέτα συνταγής",
+            "category-created": "Δημιουργήθηκε κατηγορία",
+            "category-updated": "Ενημερώθηκε κατηγορία",
+            "category-deleted": "Διαγράφτηκε κατηγορία",
+            "label-created": "Δημιουργήθηκε ετικέτα τροφίμων",
+            "label-updated": "Ενημερώθηκε ετικέτα τροφίμων",
+            "label-deleted": "Διαγράφτηκε ετικέτα τροφίμων"
+        },
+        "test-message-body": "Αυτή είναι μια δοκιμαστική ειδοποίηση από το Mealie.",
+        "mealplan-entry-created": "Δημιουργήθηκε καταχώρηση προγράμματος γευμάτων για {date} για {entry_type}",
+        "mealplan-entry-updated": "Ενημερώθηκε καταχώρηση προγράμματος γευμάτων για {date} για {entry_type}",
+        "mealplan-entry-deleted": "Διαγράφτηκε καταχώρηση προγράμματος γευμάτων για {date} για {entry_type}",
+        "mealplan-range-entry-created": "Δημιουργήθηκε καταχώρηση προγράμματος γευμάτων από {date} έως {end_date} για {entry_type}",
+        "mealplan-range-entry-updated": "Ενημερώθηκε καταχώρηση προγράμματος γευμάτων από {date} έως {end_date} για {entry_type}",
+        "mealplan-range-entry-deleted": "Διαγράφτηκε καταχώρηση προγράμματος γευμάτων από {date} έως {end_date} για {entry_type}"
+    },
+    "datetime": {
+        "year": "χρόνος | χρόνια",
+        "day": "ημέρα|ημέρες",
+        "hour": "ώρα - ώρες",
+        "minute": "λεπτό|λεπτά",
+        "second": "δευτερόλεπτο|δευτερόλεπτα",
+        "millisecond": "Χιλιοστό του δευτερολέπτου | Χιλιοστά του δευτερολέπτου",
+        "microsecond": "μικροδευτερόλεπτο/μικροδευτερόλεπτα"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie Ξέχασα τον κωδικό πρόσβασης",
+            "header_text": "Ξέχασα τον κωδικό πρόσβασης",
+            "message_top": "Εχετε ζητήσει να επαναφέρετε τον κωδικό πρόσβασής σας.",
+            "message_bottom": "Παρακαλώ κάντε κλικ στο παραπάνω κουμπί για να επαναφέρετε τον κωδικό πρόσβασής σας.",
+            "button_text": "Επαναφορά κωδικού πρόσβασης"
+        },
+        "invitation": {
+            "subject": "Πρόσκληση για συμμετοχή στο Mealie",
+            "header_text": "Εχετε Προσκληθεί!",
+            "message_top": "Εχετε προσκληθεί να γίνετε μέλος στο Mealie.",
+            "message_bottom": "Παρακαλώ κάντε κλικ στο παραπάνω κουμπί για να αποδεχτείτε την πρόσκληση.",
+            "button_text": "Αποδοχή Πρόσκλησης"
+        },
+        "test": {
+            "subject": "Δοκιμαστικό Email Mealie",
+            "header_text": "Δοκιμαστικό Email",
+            "message_top": "Αυτό είναι ένα δοκιμαστικό email.",
+            "message_bottom": "Παρακαλώ κάντε κλικ στο παραπάνω κουμπί για να δοκιμάσετε το email.",
+            "button_text": "Ανοιγμα Mealie"
+        }
+    }
+}

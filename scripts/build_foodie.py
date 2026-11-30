@@ -12,6 +12,7 @@ import subprocess
 import sys
 
 from foodie_paths import REPO_ROOT
+from source_contract import validate_source
 
 
 MINIMUM_DOCKER_MEMORY = 4 * 1024 ** 3
@@ -27,22 +28,20 @@ def git(directory: Path, *arguments: str) -> str:
 
 
 def inspect_source(root: Path = REPO_ROOT, tag: str | None = None) -> dict:
-    provenance = json.loads((root / "app" / "upstream.json").read_text(encoding="utf-8"))
-    source = root / provenance["source_path"]
-    if Path(git(source, "rev-parse", "--show-toplevel")).resolve() != source.resolve():
-        raise ValueError("Initialize the Mealie submodule before checking/building")
-    commit = git(source, "rev-parse", "HEAD")
-    index = git(root, "ls-files", "--stage", "--", provenance["source_path"]).split()
-    if len(index) != 4 or index[0] != "160000" or index[1] != commit or index[2] != "0":
-        raise ValueError("The submodule HEAD must match Foodie's indexed gitlink; review the pin before building")
-    if git(source, "status", "--porcelain", "--untracked-files=normal"):
-        raise ValueError("Application source has uncommitted files; build a reviewed source commit")
-    git(source, "merge-base", "--is-ancestor", provenance["baseline_commit"], commit)
-    if git(source, "remote", "get-url", "origin") != provenance["fork_url"]:
-        raise ValueError("Application origin does not match the declared Foodie fork")
-    dockerfile = source / "docker" / "Dockerfile"
-    if not dockerfile.is_file() or not (source / "LICENSE").is_file():
-        raise ValueError("Missing upstream production Dockerfile or license")
+    if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root.resolve():
+        raise ValueError("Build requires the parent repository root")
+    if git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("Source checkout is dirty (uncommitted files); build a reviewed clean parent Git commit")
+    commit = git(root, "rev-parse", "HEAD")
+    entries = git(root, "ls-files", "--stage", "--", "client", "server", "upstream/mealie").splitlines()
+    if any(line.startswith("160000 ") for line in entries):
+        raise ValueError("Source must use ordinary client/server files, not gitlinks")
+    if not all(any(line.split("\t")[-1].startswith(prefix) for line in entries)
+               for prefix in ("client/", "server/src/")):
+        raise ValueError("Client and server source must be tracked ordinary files")
+    provenance = validate_source(root)
+    source = root
+    dockerfile = root / "server/docker/Dockerfile"
     image = tag or ("foodie:source-" + commit[:12])
     if not image or image.startswith("-") or any(c.isspace() for c in image):
         raise ValueError("Invalid image tag")

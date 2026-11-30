@@ -1,65 +1,84 @@
-# Foodie rebranding and product development
+# Foodie identity and source-publication follow-ups
 
 ## Overview
 
-The goal is a real Foodie product, not only a renamed domain. The public Mealie
-fork exists and is pinned, but its source baseline is unmodified. No Foodie
-rebrand or custom image has been built or deployed as part of this consolidation.
+The approved [drumstick-and-sparkles identity](../../branding/README.md) is now
+implemented and **user-confirmed deployed** with trusted HTTPS. Reported public
+checks verified branding, SVGs, themes, manifest and corresponding-source hash,
+not the private VM receipt/data audit. Historical concept and consolidation
+records describe earlier stages, not today's implementation status.
 
-The user approved the [drumstick-and-sparkles identity](../../branding/README.md):
-a golden chicken drumstick with a cream bone, three mint four-point sparkles,
-and the matching sparkle over the wordmark's i. This replaces the initial
-spoon-and-bowl concept and is the visual baseline for integration.
-Light/dark vector lockups, an app icon, and PNG exports are prepared; they are
-not yet wired into the fork, a container image, or the running site.
-
-**Availability first:** the user deferred deeper fork updates until the restored
-deployment had a working public HTTPS URL. Foodie's public DNS and trusted HTTPS
-now pass read-only checks. Finish operational acceptance and keep source/image
-changes separate from the main website's unrelated expired apex certificate.
-See the [launch status](cloud-launch.md).
+The final notice build is `foodie:identity-ef35b151cc482ca4a64e`, including the
+corresponding-source README notice `Foodie Modifications - 2026-11-29`. See the
+[canonical release values](../operations/identity-rollout.md#release-identity)
+for exact source/image/handoff hashes and sizes; earlier candidates are superseded.
 
 ## API / Interfaces
 
-Changes belong in `Noswad123/mealie` via `app/mealie`, not in the legacy Go/Svelte
-prototype or solely in proxy configuration. First review `BRANDING_NAME=Foodie`
-and logo/theme customization against the pinned version's supported interfaces.
-Follow with deliberate behavior changes in the fork. Preserve upstream notices,
-AGPL licensing and corresponding-source availability for modified network use.
+The active `client/` implements the Foodie name, header/login/register/setup branding,
+title/meta, light-cream/dark-navy contrast helpers, logos, favicon/PWA icons and a
+visible corresponding-source link. Backend changes are confined to manifest
+description/background metadata; DB models, auth and recipes remain unchanged.
+Upstream credits, sponsor/GitHub links and AGPL licensing are retained. Not every
+translation or engine internal is renamed.
+
+The completed physical migration uses ordinary `client/`, `server/src/` and
+`upstream/mealie/` files. Python remains package `mealie`, with setuptools mapping
+it to `src`; no mass import rename is needed. The portable inventory now enforces
+the backend/asset/dependency baseline, replacing the submodule contract. The strict
+full-source builder requires a clean parent checkout and rejects the uncommitted
+migration; the identity builder accepts a truthful reviewed dirty snapshot.
+See the [canonical source contract](../architecture/source-layout.md).
 
 ## Data Flow
 
-1. Review the locally implemented root source metadata/build-check integration;
-   commit/publication remain separate, unperformed steps requiring authorization.
-2. Apply the approved identity to the Foodie name, header/login logos, favicon/PWA
-   icons, and light/dark theme in the fork. Preserve upstream/legal attribution.
-   Test those surfaces before building or changing deployment image pins.
-3. Review user-facing behavior changes independently of cosmetic work.
-4. Build an identifiable image on a suitably resourced builder; test it.
-5. Deliberately update the root fork pin and reviewed image configuration.
-6. Deploy only after backup/rollback review and applicable launch gates.
-
-Upstream merges are deliberate maintenance events, not automatic moving-branch
-updates. Keep source/image provenance and recovery compatibility visible.
+- [x] Integrate approved artwork and identity into the fork.
+- [x] Compile frontend off the VM and build a copy-only pinned-backend image.
+- [x] Validate focused frontend tests, production generation and disposable
+      container/browser/data-preservation integrations; see the
+      [release record](../changelog/2026-11-29-identity-release.md).
+- [x] Package the final private handoff, record actual size/SHA-256, and pass its
+      restrictive-permission roundtrip plus all four actual integration reruns.
+- [x] Historical first-release parent suite: 98 total, 93 passed, 5 skipped,
+      including the added context/package-mtime/handoff tests.
+- [x] Preserve `source_modified: true` and final `identity-ef35b151cc482ca4a64e`
+      metadata in [relocated provenance](../../upstream/mealie/provenance.json).
+- [x] Parent removed old failed candidates and superseded images/source directories/
+      handoff packages after ownership and inactive-use checks; final release/image/
+      handoff and shared Node cache retained. No source data or backups deleted.
+- [ ] Confirm current-cloud backup download, unique password and billing alerts.
+- [x] User confirmed Foodie deployed; reported public identity/source checks passed.
+- [ ] Confirm private receipt/data-audit acceptance, original-account login and
+      remaining desktop/mobile/browser/PWA checks; do not repeat cutover to do so.
+- [x] Supersede the old separate-fork publication/gitlink-update task with the
+      one-repository source contract; physical migration is complete.
+- [ ] Review and approve parent source publication separately. A future parent
+      commit includes all ordinary files; no separate fork/pin operation is needed.
+- [ ] Record the main agent's full root-suite and baseline comparison results in
+      the [migration record](../changelog/2026-11-29-source-layout.md); focused
+      migration checks do not establish that broader gate.
 
 ## Edge Cases
 
-Passing source-integration checks does not establish frontend/backend correctness,
-full Mealie build success, migration safety or cloud acceptance. The 1 GiB VM is
-not a build machine. No automatic push, PR, deployment or DNS change is implied.
-Do not apply Mealie's license to unrelated legacy code by assumption.
+Historical typecheck evidence was 282 baseline errors and 282 modified errors,
+with zero new/increased diagnostics under the same pinned checker. That is not a
+current migration result. Focused wheel/editable packaging tests do not establish
+a full dependency install, production image build, backend pytest or cloud acceptance.
+The 1 GiB VM may assemble the tiny copy-only image but must not compile the app.
+No TLS/DNS, IAM, registry, GCS or CI changes are part of the identity cutover.
+The unrelated apex certificate repair is explicitly deferred; leave apex/www alone.
 
 ## Example usage
 
-Review the [source relationship](../architecture/source-layout.md), then use
-read-only `python3 scripts/build_foodie.py --check` in the prepared local checkout.
-An actual `--build` is a separate explicit operation with a 4 GiB Docker-memory
-minimum; it adds COMMIT/OCI provenance but never pushes or deploys. No build has
-been run. Neither operation is public-launch approval.
+Read the [runbook](../operations/identity-rollout.md) before transferring or
+applying anything. Its default VM `--check` is read-only; `--apply` is a separate
+root-only operation gated by an independently downloaded fresh cloud backup.
+Existing installed PWAs may need closing/reopening or reinstalling for OS-cached
+icons. Behavioral changes and upstream merges remain separate reviewed work.
 
 ## Related files
 
-- [Fork source](../../app/mealie/README.md)
-- [Architecture](../architecture/source-layout.md)
-- [Deployment operations](../operations/deployment.md)
-- [Cloud launch plan](cloud-launch.md)
+- [Source architecture](../architecture/source-layout.md)
+- [Identity rollout](../operations/identity-rollout.md)
+- [Cloud launch gates](cloud-launch.md)
+- [Identity release evidence](../changelog/2026-11-29-identity-release.md)

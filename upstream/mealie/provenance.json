@@ -1,0 +1,18 @@
+{
+  "application": "Mealie",
+  "source_path": "server/src",
+  "client_path": "client",
+  "source_layout": "single-repository",
+  "fork_url": "https://github.com/Noswad123/mealie.git",
+  "fork_reference_status": "historical",
+  "upstream_url": "https://github.com/mealie-recipes/mealie.git",
+  "baseline_tag": "v3.31.0",
+  "baseline_commit": "c87f20d1293b6e7732afe1b25d07ed79152b75a8",
+  "license": "AGPL-3.0",
+  "license_path": "upstream/mealie/LICENSE",
+  "source_modified": true,
+  "identity_release": "identity-ef35b151cc482ca4a64e",
+  "identity_snapshot_sha256": "90d71387a6ad3b38841b982fce8a2531a5032e81f6787239e9a818e062a3d259",
+  "identity_source_sha256": "94646445f5cf8f1e2f66fcdac3decdee34b368617d874590a13ae4dac98090fe",
+  "deployment_note": "User-confirmed deployed Foodie identity; public checks verified branding, SVG wordmark/icon, themes, manifest and corresponding-source SHA-256 94646445f5cf8f1e2f66fcdac3decdee34b368617d874590a13ae4dac98090fe. This is not VM receipt/data-audit proof. Fork and baseline references are historical provenance for the imported single-repository source; identity and migration changes remain uncommitted, and the strict full-source builder still requires a reviewed clean source commit."
+}

@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Óvænt villa kom upp"
+    },
+    "recipe": {
+        "unique-name-error": "Nöfn uppskrifta þurfa að vera einstök",
+        "recipe-created": "Uppskrift stofnuð",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "Mynd af uppskrift eytt",
+        "recipe-defaults": {
+            "name": "New Recipe"
+        },
+        "servings-text": {
+            "makes": "Framkvæmir",
+            "serves": "Skammtar",
+            "serving": "Skammtur",
+            "servings": "Skammtar",
+            "yield": "Skilar",
+            "yields": "Skilar"
+        },
+        "and-amount": "og {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "AI services are not enabled",
+            "ai-request-failed": "The AI provider was unable to complete the request. Please try again",
+            "image-provider-not-enabled": "AI image services are not enabled",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "No recipe was found in the provided source",
+            "no-source": "No content, images, or URL were provided",
+            "provider-returned-nothing": "The AI provider did not return a recipe",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "Unable to read any content from the provided source",
+            "video-download-failed": "Unable to download the video. It may be private, removed, or from an unsupported site"
+        },
+        "create-progress": {
+            "creating-recipe": "Creating recipe...",
+            "creating-recipe-from-transcript-with-ai": "Bý til uppskrift útfrá umritun með gervigreind...",
+            "creating-recipe-from-webpage-data": "Bý til uppskrift út frá gögnum á vefsíðu...",
+            "downloading-image": "Hleð niður mynd...",
+            "downloading-video": "Hleð niður video...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Hleð inn uppskriftar gögnum...",
+            "fetching-webpage": "Sæki vefsíðu...",
+            "organizing-recipe": "Organizing recipe...",
+            "reading-images-with-ai": "Reading images with AI...",
+            "reading-source-with-ai": "Reading source with AI...",
+            "transcribing-audio-with-ai": "Umrita hljóð með gervigreind...",
+            "translating-recipe": "Translating recipe..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Eingin uppskrift passar við settar reglur",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "lunch",
+            "dinner": "dinner",
+            "side": "side",
+            "snack": "snack",
+            "drink": "drink",
+            "dessert": "dessert"
+        }
+    },
+    "user": {
+        "user-updated": "Notandaupplýsingar uppfærðar",
+        "password-updated": "Lykilorð uppfært",
+        "invalid-current-password": "Núverandi lykilorð er rangt",
+        "ldap-update-password-unavailable": "Ekki var hægt að uppfæra lykilorð, notanda er stjórnað af LDAP"
+    },
+    "group": {
+        "report-deleted": "Skýrslu eytt."
+    },
+    "exceptions": {
+        "permission-denied": "You do not have permission to perform this action",
+        "recursive-recipe-link": "Uppskrift getur ekki vísað í sjálfa sig, hvorki beint né óbeint",
+        "no-entry-found": "Umbeðin síða fannst ekki",
+        "rate-limit-error": "The AI provider is rate limiting requests. Please wait a moment and try again",
+        "integrity-error": "Villa í gagnagrunni",
+        "username-conflict-error": "Notandanafn er þegar í notkun",
+        "email-conflict-error": "Tölvupóstur er þegar í notkun"
+    },
+    "notifications": {
+        "generic-created": "{name} var stofnað",
+        "generic-updated": "{name} var uppfært",
+        "generic-created-with-url": "{name} hefur verið stofnað, {url}",
+        "generic-updated-with-url": "{name} hefur verið uppfært, {url}",
+        "generic-duplicated": "{name} hefur verið afritað",
+        "generic-deleted": "{name} hefur verið eytt",
+        "logged-out": "Skráður út",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "ár",
+        "day": "dagur|dagar",
+        "hour": "klukkustund|klukkustundir",
+        "minute": "mínluta|mínútur",
+        "second": "sekúnda|sekúndur",
+        "millisecond": "millisekúnda|millisekúndur",
+        "microsecond": "míkrósekúnda|míkrósekúndur"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie Gleymt Lykilorð",
+            "header_text": "Gleymt Lykilorð",
+            "message_top": "Þú hefur óskað eftir að endursetja lykilorðið þitt.",
+            "message_bottom": "Vinsamlegast smelltu á hnappinn hér að ofan til að endursetja lykilorðið þitt.",
+            "button_text": "Endursetja lykilorð"
+        },
+        "invitation": {
+            "subject": "Boð um að skoða Mealie",
+            "header_text": "Þér er boðið!",
+            "message_top": "Þér hefur verið boðið að skoða Mealie.",
+            "message_bottom": "Vinsamlegast ýttu á takkann hér að ofan til að samþykkja boðið.",
+            "button_text": "Samþykkja boð"
+        },
+        "test": {
+            "subject": "Mealie prufupóstur",
+            "header_text": "Prufupóstur",
+            "message_top": "Þetta er prufupóstur.",
+            "message_bottom": "Vinsamlegast ýttu á takkan hér fyrir ofan til að prófa póstinn.",
+            "button_text": "Opna Mealie"
+        }
+    }
+}

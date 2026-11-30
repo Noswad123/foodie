@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "Beklenmedik bir hata oluştu"
+    },
+    "recipe": {
+        "unique-name-error": "Tarif adları benzersiz olmalıdır",
+        "recipe-created": "Tarif oluşturuldu",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "Tarif görseli silindi",
+        "recipe-defaults": {
+            "name": "Yeni Tarif"
+        },
+        "servings-text": {
+            "makes": "Miktar",
+            "serves": "Kişilik",
+            "serving": "Porsiyon",
+            "servings": "Porsiyon",
+            "yield": "Verim",
+            "yields": "Verim"
+        },
+        "and-amount": "ve {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "YZ hizmetleri etkin değil",
+            "ai-request-failed": "YZ sağlayıcısı isteği tamamlayamadı. Lütfen tekrar deneyin",
+            "image-provider-not-enabled": "YZ görsel hizmetleri etkin değil",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "Sağlanan kaynakta tarif bulunamadı",
+            "no-source": "İçerik, görsel veya URL sağlanmadı",
+            "provider-returned-nothing": "YZ sağlayıcısı bir tarif döndürmedi",
+            "unknown-error": "Tarif oluşturulurken bir sorun oluştu. Lütfen tekrar deneyin",
+            "unreadable-source": "Sağlanan kaynaktan hiçbir içerik okunamadı",
+            "video-download-failed": "Video indirilemedi. Gizli, kaldırılmış veya desteklenmeyen bir siteden olabilir"
+        },
+        "create-progress": {
+            "creating-recipe": "Tarif Oluşturuluyor...",
+            "creating-recipe-from-transcript-with-ai": "Döküm metninden YZ ile tarif oluşturuluyor...",
+            "creating-recipe-from-webpage-data": "Web sayfası verilerinden tarif oluşturuluyor...",
+            "downloading-image": "Resim indiriliyor...",
+            "downloading-video": "Video indiriliyor...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "Tarif verileri çıkarılıyor...",
+            "fetching-webpage": "Web sayfası alınıyor...",
+            "organizing-recipe": "Tarif düzenleniyor...",
+            "reading-images-with-ai": "Görseller YZ ile okunuyor...",
+            "reading-source-with-ai": "Kaynak YZ ile okunuyor...",
+            "transcribing-audio-with-ai": "Ses YZ ile yazıya dökülüyor...",
+            "translating-recipe": "Tarif Çeviriliyor..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "Hiçbir tarif kurallarınıza uymamaktadır",
+        "entry-type": {
+            "breakfast": "kahvaltı",
+            "lunch": "öğle yemeği",
+            "dinner": "akşam yemeği",
+            "side": "yan yemek",
+            "snack": "atıştırmalık",
+            "drink": "i̇çecek",
+            "dessert": "tatlı"
+        }
+    },
+    "user": {
+        "user-updated": "Kullanıcı güncellendi",
+        "password-updated": "Şifre güncellendi",
+        "invalid-current-password": "Geçersiz mevcut şifre",
+        "ldap-update-password-unavailable": "Parola güncellenemiyor, kullanıcı LDAP tarafından kontrol ediliyor"
+    },
+    "group": {
+        "report-deleted": "Rapor silindi."
+    },
+    "exceptions": {
+        "permission-denied": "Bu işlemi gerçekleştirme izniniz yok",
+        "recursive-recipe-link": "Bir tarif, doğrudan ya da dolaylı olarak kendine referans veremez",
+        "no-entry-found": "İstenen kaynak bulunamadı",
+        "rate-limit-error": "YZ sağlayıcısı istekleri sınırlıyor. Lütfen biraz bekleyip tekrar deneyin",
+        "integrity-error": "Veritabanı bütünlüğü hatası",
+        "username-conflict-error": "Bu kullanıcı adı zaten alınmış",
+        "email-conflict-error": "Bu e-posta adresi zaten kullanılmakta"
+    },
+    "notifications": {
+        "generic-created": "{name} oluşturuldu",
+        "generic-updated": ":{name} güncellendi",
+        "generic-created-with-url": "{name} oluşturuldu, {url}",
+        "generic-updated-with-url": "{name} güncellendi, {url}",
+        "generic-duplicated": "{name} yinelendi",
+        "generic-deleted": "{name} silindi",
+        "logged-out": "Oturum kapatıldı",
+        "event-title": {
+            "test-message": "Test Mesajı",
+            "webhook-task": "Webhook Görevi",
+            "recipe-created": "Tarif Oluşturuldu",
+            "recipe-updated": "Tarif Güncellendi",
+            "recipe-deleted": "Tarif Silindi",
+            "user-signup": "Kullanıcı Kaydı",
+            "data-migrations": "Veri Taşımaları",
+            "data-export": "Veri Dışa Aktarma",
+            "data-import": "Veri İçe Aktarma",
+            "mealplan-entry-created": "Yemek Planı Girdisi Oluşturuldu",
+            "mealplan-entry-updated": "Yemek Planı Girdisi Güncellendi",
+            "mealplan-entry-deleted": "Yemek Planı Girdisi Silindi",
+            "shopping-list-created": "Alışveriş Listesi Oluşturuldu",
+            "shopping-list-updated": "Alışveriş Listesi Güncellendi",
+            "shopping-list-deleted": "Alışveriş Listesi Silindi",
+            "cookbook-created": "Tarif Kitabı Oluşturuldu",
+            "cookbook-updated": "Tarif Kitabı Güncellendi",
+            "cookbook-deleted": "Tarif Kitabı Silindi",
+            "tag-created": "Etiket Oluşturuldu",
+            "tag-updated": "Etiket Güncellendi",
+            "tag-deleted": "Etiket Silindi",
+            "category-created": "Kategori Oluşturuldu",
+            "category-updated": "Kategori Güncellendi",
+            "category-deleted": "Kategori Silindi",
+            "label-created": "Etiket Oluşturuldu",
+            "label-updated": "Etiket Güncellendi",
+            "label-deleted": "Etiket Silindi"
+        },
+        "test-message-body": "Bu, Mealie'den gönderilen bir test bildirimidir.",
+        "mealplan-entry-created": "{date} tarihli {entry_type} için yemek planı girdisi oluşturuldu",
+        "mealplan-entry-updated": "{date} tarihli {entry_type} için yemek planı girdisi güncellendi",
+        "mealplan-entry-deleted": "{date} tarihli {entry_type} için yemek planı girdisi silindi",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "yıl|yıl",
+        "day": "gün|gün",
+        "hour": "saat|saat",
+        "minute": "dakika|dakika",
+        "second": "saniye|saniye",
+        "millisecond": "milisaniye|milisaniye",
+        "microsecond": "mikrosaniye|mikrosaniye"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie Şifremi Unuttum",
+            "header_text": "Şifremi Unuttum",
+            "message_top": "Şifre yenileme talebinde bulundunuz.",
+            "message_bottom": "Şifrenizi sıfırlamak için lütfen yukarıdaki butona tıklayın.",
+            "button_text": "Şifreyi Sıfırla"
+        },
+        "invitation": {
+            "subject": "Mealie'ye Katılım Daveti",
+            "header_text": "Davet Edildiniz!",
+            "message_top": "Mealie'ye katılmaya davet edildiniz.",
+            "message_bottom": "Daveti kabul etmek için lütfen yukarıdaki butona tıklayın.",
+            "button_text": "Daveti Kabul Et"
+        },
+        "test": {
+            "subject": "Mealie Deneme E-Postası",
+            "header_text": "Deneme E-Postası",
+            "message_top": "Bu bir test e-postasıdır.",
+            "message_bottom": "E-postayı test etmek için lütfen yukarıdaki butona tıklayın.",
+            "button_text": "Mealie'yi Aç"
+        }
+    }
+}

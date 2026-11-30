@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "發生未預期的錯誤"
+    },
+    "recipe": {
+        "unique-name-error": "食譜名稱必須是唯一的",
+        "recipe-created": "食譜已建立",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "食譜圖片已刪除",
+        "recipe-defaults": {
+            "name": "New Recipe"
+        },
+        "servings-text": {
+            "makes": "製作",
+            "serves": "份量",
+            "serving": "份量",
+            "servings": "份量",
+            "yield": "產出",
+            "yields": "產出"
+        },
+        "and-amount": "和 {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "尚未啟用 AI 服務",
+            "ai-request-failed": "AI 服務無法完成請求，請重試",
+            "image-provider-not-enabled": "尚未啟用 AI 圖片服務",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "在提供的來源中找不到食譜",
+            "no-source": "未提供任何內容、圖片或網址",
+            "provider-returned-nothing": "AI 服務未傳回食譜",
+            "unknown-error": "建立食譜時發生錯誤，請重試",
+            "unreadable-source": "無法從提供的來源讀取任何內容",
+            "video-download-failed": "無法下載影片。影片可能為私人、已移除或來自不支援的網站"
+        },
+        "create-progress": {
+            "creating-recipe": "正在建立食譜……",
+            "creating-recipe-from-transcript-with-ai": "正在使用AI轉錄建立食譜……",
+            "creating-recipe-from-webpage-data": "正在使用網頁資料建立食譜……",
+            "downloading-image": "圖片下載中……",
+            "downloading-video": "影片下載中……",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "提取食譜資料中……",
+            "fetching-webpage": "抓取網頁中……",
+            "organizing-recipe": "正在整理食譜……",
+            "reading-images-with-ai": "正在使用 AI 讀取圖片……",
+            "reading-source-with-ai": "正在使用 AI 讀取來源……",
+            "transcribing-audio-with-ai": "正在使用AI轉錄音頻……",
+            "translating-recipe": "正在翻譯食譜……"
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "沒有符合您條件的食譜",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "lunch",
+            "dinner": "dinner",
+            "side": "side",
+            "snack": "snack",
+            "drink": "drink",
+            "dessert": "dessert"
+        }
+    },
+    "user": {
+        "user-updated": "使用者資料已更新",
+        "password-updated": "密碼已更新",
+        "invalid-current-password": "目前的密碼無效",
+        "ldap-update-password-unavailable": "無法更新密碼，此使用者由 LDAP 管理"
+    },
+    "group": {
+        "report-deleted": "報告已刪除。"
+    },
+    "exceptions": {
+        "permission-denied": "You do not have permission to perform this action",
+        "recursive-recipe-link": "食譜不能直接或間接地參照自身",
+        "no-entry-found": "找不到要求的資源",
+        "rate-limit-error": "AI 服務請求過於頻繁，請稍後再試",
+        "integrity-error": "資料庫完整性錯誤",
+        "username-conflict-error": "此使用者名稱已被使用",
+        "email-conflict-error": "該電子郵件地址已被使用"
+    },
+    "notifications": {
+        "generic-created": "{name} 已建立",
+        "generic-updated": "{name} 已更新",
+        "generic-created-with-url": "{name} 已建立，{url}",
+        "generic-updated-with-url": "{name} 已更新，{url}",
+        "generic-duplicated": "{name} 已複製",
+        "generic-deleted": "{name} 已刪除",
+        "logged-out": "已登出",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "年|年",
+        "day": "天|天",
+        "hour": "小時|小時",
+        "minute": "分鐘|分鐘",
+        "second": "秒|秒",
+        "millisecond": "毫秒|毫秒",
+        "microsecond": "微秒|微秒"
+    },
+    "emails": {
+        "password": {
+            "subject": "Mealie 忘記密碼",
+            "header_text": "忘記密碼",
+            "message_top": "您已申請重設密碼。",
+            "message_bottom": "請點擊上方按鈕以重設您的密碼。",
+            "button_text": "重設密碼"
+        },
+        "invitation": {
+            "subject": "邀請加入 Mealie",
+            "header_text": "受邀通知",
+            "message_top": "您已被邀請加入 Mealie。",
+            "message_bottom": "請點擊上方按鈕以接受邀請。",
+            "button_text": "接受邀請"
+        },
+        "test": {
+            "subject": "Mealie 測試郵件",
+            "header_text": "測試郵件",
+            "message_top": "這是一封測試郵件。",
+            "message_bottom": "請點擊上方按鈕以測試郵件功能。",
+            "button_text": "開啟 Mealie"
+        }
+    }
+}

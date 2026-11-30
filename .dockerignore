@@ -1,0 +1,69 @@
+# Effective for server/docker/Dockerfile with the repository root as context,
+# including Docker's legacy builder (which ignores Dockerfile-specific files).
+# Allow only full-source build inputs, never the unrelated legacy application.
+**
+!client/
+!client/**
+!server/
+server/**
+!server/pyproject.toml
+!server/uv.lock
+!server/src/
+!server/src/**
+!server/docker/
+server/docker/**
+!server/docker/*.sh
+!upstream/
+upstream/**
+!upstream/mealie/
+upstream/mealie/**
+!upstream/mealie/LICENSE
+
+# Git ignores do not apply to Docker. Exclude local/generated/private inputs
+# even when they sit inside an otherwise permitted source directory.
+**/.git
+**/.git/**
+**/.env
+**/.env.*
+**/node_modules
+**/node_modules/**
+**/.nuxt
+**/.nuxt/**
+**/.output
+**/.output/**
+**/dist
+**/dist/**
+**/build
+**/build/**
+**/.venv
+**/.venv/**
+**/__pycache__
+**/__pycache__/**
+**/*.pyc
+**/*.egg-info
+**/*.egg-info/**
+**/.cache
+**/.cache/**
+**/.data
+**/.data/**
+**/.pytest_cache
+**/.pytest_cache/**
+**/.mypy_cache
+**/.mypy_cache/**
+**/.ruff_cache
+**/.ruff_cache/**
+**/coverage
+**/coverage/**
+**/secrets
+**/secrets/**
+**/credentials
+**/credentials/**
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.key
+**/*.pem
+**/.DS_Store
+
+# Do not blanket-exclude archives: client/public/foodie-source.tar.gz is the
+# intentionally supplied corresponding-source download for a release rebuild.

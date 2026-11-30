@@ -1,0 +1,133 @@
+/* tslint:disable */
+/* eslint-disable */
+/**
+/* This file was automatically generated from pydantic models by running pydantic2ts.
+/* Do not modify it by hand - just update the pydantic models and then re-run the script
+*/
+
+export interface AdminAboutInfo {
+  production: boolean;
+  version: string;
+  demoStatus: boolean;
+  allowSignup: boolean;
+  allowPasswordLogin: boolean;
+  defaultGroupSlug?: string | null;
+  defaultHouseholdSlug?: string | null;
+  enableOidc: boolean;
+  oidcRedirect: boolean;
+  oidcProviderName: string;
+  enableReverseProxyAuth: boolean;
+  tokenTime: number;
+  allowedIframeHosts?: string[];
+  brandingName?: string;
+  brandingLogoUrl?: string | null;
+  versionLatest: string;
+  apiPort: number;
+  apiDocs: boolean;
+  dbType: string;
+  dbUrl?: string | null;
+  defaultGroup: string;
+  defaultHousehold: string;
+  buildId: string;
+  recipeScraperVersion: string;
+}
+export interface AllBackups {
+  imports: BackupFile[];
+  templates: string[];
+}
+export interface BackupFile {
+  name: string;
+  date: string;
+  size: string;
+}
+export interface AppInfo {
+  production: boolean;
+  version: string;
+  demoStatus: boolean;
+  allowSignup: boolean;
+  allowPasswordLogin: boolean;
+  defaultGroupSlug?: string | null;
+  defaultHouseholdSlug?: string | null;
+  enableOidc: boolean;
+  oidcRedirect: boolean;
+  oidcProviderName: string;
+  enableReverseProxyAuth: boolean;
+  tokenTime: number;
+  allowedIframeHosts?: string[];
+  brandingName?: string;
+  brandingLogoUrl?: string | null;
+}
+export interface AppStartupInfo {
+  isFirstLogin: boolean;
+  isDemo: boolean;
+}
+export interface AppStatistics {
+  totalRecipes: number;
+  totalUsers: number;
+  totalHouseholds: number;
+  totalGroups: number;
+  uncategorizedRecipes: number;
+  untaggedRecipes: number;
+}
+export interface AppTheme {
+  lightPrimary?: string;
+  lightAccent?: string;
+  lightSecondary?: string;
+  lightSuccess?: string;
+  lightInfo?: string;
+  lightWarning?: string;
+  lightError?: string;
+  darkPrimary?: string;
+  darkAccent?: string;
+  darkSecondary?: string;
+  darkSuccess?: string;
+  darkInfo?: string;
+  darkWarning?: string;
+  darkError?: string;
+}
+export interface CheckAppConfig {
+  emailReady: boolean;
+  ldapReady: boolean;
+  ldapDisabled: boolean;
+  oidcReady: boolean;
+  oidcDisabled: boolean;
+  reverseProxyAuthReady: boolean;
+  reverseProxyAuthDisabled: boolean;
+  baseUrlSet: boolean;
+  isUpToDate: boolean;
+}
+export interface DebugResponse {
+  success: boolean;
+  response?: string | null;
+}
+export interface EmailReady {
+  ready: boolean;
+}
+export interface EmailSuccess {
+  success: boolean;
+  error?: string | null;
+}
+export interface EmailTest {
+  email: string;
+}
+export interface MaintenanceStorageDetails {
+  tempDirSize: string;
+  backupsDirSize: string;
+  groupsDirSize: string;
+  recipesDirSize: string;
+  userDirSize: string;
+}
+export interface MaintenanceSummary {
+  dataDirSize: string;
+  cleanableImages: number;
+  cleanableDirs: number;
+}
+export interface MigrationFile {
+  name: string;
+  date: string;
+}
+export interface Migrations {
+  type: string;
+  files?: MigrationFile[];
+}
+export interface MealieOutModel {}

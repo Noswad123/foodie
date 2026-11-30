@@ -1,0 +1,173 @@
+{
+    "generic": {
+        "server-error": "حدث خطأ غير متوقع"
+    },
+    "recipe": {
+        "unique-name-error": "يجب أن تكون أسماء الوصفات فريدة",
+        "recipe-created": "تم إنشاء الوصفة",
+        "made-this-as-side": "{name} made this as a side",
+        "made-this-for-breakfast": "{name} made this for breakfast",
+        "made-this-for-lunch": "{name} made this for lunch",
+        "made-this-for-dinner": "{name} made this for dinner",
+        "made-this-for-snack": "{name} made this for a snack",
+        "made-this-for-drink": "{name} made this for a drink",
+        "made-this-for-dessert": "{name} made this for dessert",
+        "recipe-image-deleted": "تم حذف صورة الوصفة",
+        "recipe-defaults": {
+            "name": "New Recipe"
+        },
+        "servings-text": {
+            "makes": "تصنع",
+            "serves": "يكفي ل",
+            "serving": "حصة الطعام",
+            "servings": "حصص الطعام",
+            "yield": "العائد",
+            "yields": "العائد"
+        },
+        "and-amount": "و {amount}",
+        "pdf": {
+            "cookbook": "Cookbook",
+            "contents": "Contents",
+            "ingredients": "Ingredients",
+            "instructions": "Instructions",
+            "notes": "Notes",
+            "prep-time": "Prep",
+            "cook-time": "Cook",
+            "total-time": "Total"
+        },
+        "import-errors": {
+            "ai-not-enabled": "خدمات الذكاء الاصطناعي غير مفعلة",
+            "ai-request-failed": "The AI provider was unable to complete the request. Please try again",
+            "image-provider-not-enabled": "خدمات الصور AI غير مفعلة",
+            "invalid-mealie-export": "This looks like a recipe exported from Mealie, but it could not be imported",
+            "no-recipe-found": "لم يتم العثور على وصفة في المصدر المقدم",
+            "no-source": "لم يتم توفير أي محتوى أو صور أو عنوان URL",
+            "provider-returned-nothing": "The AI provider did not return a recipe",
+            "unknown-error": "Something went wrong while creating the recipe. Please try again",
+            "unreadable-source": "Unable to read any content from the provided source",
+            "video-download-failed": "Unable to download the video. It may be private, removed, or from an unsupported site"
+        },
+        "create-progress": {
+            "creating-recipe": "Creating recipe...",
+            "creating-recipe-from-transcript-with-ai": "إنشاء وصفة من النص باستخدام AI...",
+            "creating-recipe-from-webpage-data": "إنشاء وصفة من بيانات صفحة الويب...",
+            "downloading-image": "جارى تحميل الصورة...",
+            "downloading-video": "جاري تحميل الفيديو...",
+            "enriching-instructions": "Adding step details...",
+            "extracting-recipe-data": "استخراج بيانات الوصفة...",
+            "fetching-webpage": "جلب صفحة الويب...",
+            "organizing-recipe": "Organizing recipe...",
+            "reading-images-with-ai": "Reading images with AI...",
+            "reading-source-with-ai": "Reading source with AI...",
+            "transcribing-audio-with-ai": "جاري نقل الصوت باستخدام AI...",
+            "translating-recipe": "Translating recipe..."
+        }
+    },
+    "mealplan": {
+        "no-recipes-match-your-rules": "لا توجد وصفات تتطابق مع المرشحات الخاصة بك",
+        "entry-type": {
+            "breakfast": "breakfast",
+            "lunch": "lunch",
+            "dinner": "dinner",
+            "side": "side",
+            "snack": "snack",
+            "drink": "drink",
+            "dessert": "dessert"
+        }
+    },
+    "user": {
+        "user-updated": "تم تحديث المستخدم",
+        "password-updated": "تحديث كلمة المرور",
+        "invalid-current-password": "كلمة المرور الحالية غير صالحة",
+        "ldap-update-password-unavailable": "غير قادر على تحديث كلمة المرور، المستخدم يتم التحكم به بواسطة LDAP"
+    },
+    "group": {
+        "report-deleted": "تم حذف التقرير."
+    },
+    "exceptions": {
+        "permission-denied": "You do not have permission to perform this action",
+        "recursive-recipe-link": "الوصفة لا يمكن أن تشير إلى نفسها، سواء بشكل مباشر أو غير مباشر",
+        "no-entry-found": "لم يتم العثور على الصفحة المطلوبة",
+        "rate-limit-error": "The AI provider is rate limiting requests. Please wait a moment and try again",
+        "integrity-error": "خطأ في سلامة قاعدة البيانات",
+        "username-conflict-error": "اسم المستخدم هذا مستخدم مسبقاً",
+        "email-conflict-error": "هذا البريد مستخدم مسبقاً"
+    },
+    "notifications": {
+        "generic-created": "تم إنشاء {name}",
+        "generic-updated": "تم تحديث {name}",
+        "generic-created-with-url": "تم إنشاء {name}، {url}",
+        "generic-updated-with-url": "{name} تم تحديثه، {url}",
+        "generic-duplicated": "تم تكرار {name}",
+        "generic-deleted": "تم حذف {name}",
+        "logged-out": "تم تسجيل الخروج",
+        "event-title": {
+            "test-message": "Test Message",
+            "webhook-task": "Webhook Task",
+            "recipe-created": "Recipe Created",
+            "recipe-updated": "Recipe Updated",
+            "recipe-deleted": "Recipe Deleted",
+            "user-signup": "User Signup",
+            "data-migrations": "Data Migrations",
+            "data-export": "Data Export",
+            "data-import": "Data Import",
+            "mealplan-entry-created": "Meal Plan Entry Created",
+            "mealplan-entry-updated": "Meal Plan Entry Updated",
+            "mealplan-entry-deleted": "Meal Plan Entry Deleted",
+            "shopping-list-created": "Shopping List Created",
+            "shopping-list-updated": "Shopping List Updated",
+            "shopping-list-deleted": "Shopping List Deleted",
+            "cookbook-created": "Cookbook Created",
+            "cookbook-updated": "Cookbook Updated",
+            "cookbook-deleted": "Cookbook Deleted",
+            "tag-created": "Tag Created",
+            "tag-updated": "Tag Updated",
+            "tag-deleted": "Tag Deleted",
+            "category-created": "Category Created",
+            "category-updated": "Category Updated",
+            "category-deleted": "Category Deleted",
+            "label-created": "Label Created",
+            "label-updated": "Label Updated",
+            "label-deleted": "Label Deleted"
+        },
+        "test-message-body": "This is a test notification from Mealie.",
+        "mealplan-entry-created": "Meal plan entry created for {date} for {entry_type}",
+        "mealplan-entry-updated": "Meal plan entry updated for {date} for {entry_type}",
+        "mealplan-entry-deleted": "Meal plan entry deleted for {date} for {entry_type}",
+        "mealplan-range-entry-created": "Meal plan entry created for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-updated": "Meal plan entry updated for {date} to {end_date} for {entry_type}",
+        "mealplan-range-entry-deleted": "Meal plan entry deleted for {date} to {end_date} for {entry_type}"
+    },
+    "datetime": {
+        "year": "سنة|سنوات",
+        "day": "يوم|أيام",
+        "hour": "ساعة|ساعات",
+        "minute": "دقيقة|دقائق",
+        "second": "ثانية|ثواني",
+        "millisecond": "مللي ثانية|مللي ثانية",
+        "microsecond": "مكرو ثانية|مكرو ثانية"
+    },
+    "emails": {
+        "password": {
+            "subject": "نسيت كلمة المرور",
+            "header_text": "نسيت كلمة المرور",
+            "message_top": "لقد طلبت إعادة تعيين كلمة المرور الخاصة بك.",
+            "message_bottom": "الرجاء النقر على الزر أعلاه لإعادة تعيين كلمة المرور الخاصة بك.",
+            "button_text": "إعادة ضبط كلمة المرور"
+        },
+        "invitation": {
+            "subject": "دعوة للانضمام إلى ميلي",
+            "header_text": "أنت مدعو!",
+            "message_top": "لقد تمت دعوتك للانضمام إلى ميلي.",
+            "message_bottom": "الرجاء النقر على الزر أعلاه لقبول الدعوة.",
+            "button_text": "قَبُول الدعوة"
+        },
+        "test": {
+            "subject": "بريد إلكتروني لاختبار ميلي",
+            "header_text": "بريد إلكتروني تجريبي",
+            "message_top": "هذا بريد إلكتروني اختباري.",
+            "message_bottom": "الرجاء النقر على الزر أعلاه لاختبار البريد الإلكتروني.",
+            "button_text": "فتح ميلي"
+        }
+    }
+}

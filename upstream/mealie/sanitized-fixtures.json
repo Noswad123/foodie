@@ -1,0 +1,15 @@
+{
+  "base_commit": "c87f20d1293b6e7732afe1b25d07ed79152b75a8",
+  "files": {
+    "tests/data/html/detroit-style-pepperoni-pizza.html": {
+      "upstream_blob": "73c0739f0ea2a51df9d7c16b6adcbdc1615e0ba5",
+      "sanitized_blob": "75d8e84e22ed50fdc25982aad3517d61a190d9e4",
+      "reason": "Approved credential sanitization: retain the complete original Recipe JSON-LD in minimal HTML; remove third-party authentication, advertising and page configuration."
+    },
+    "tests/data/html/nutty-umami-noodles-with-scallion-brown-butter-and-snow-peas-recipe.html": {
+      "upstream_blob": "0111ae8870adddcfcfe4021ed4e689c86a1aef8c",
+      "sanitized_blob": "99bb6c03352960d20395b7f8c257b8f198897484",
+      "reason": "Approved credential sanitization: retain the complete original Recipe JSON-LD in minimal HTML; remove third-party authentication, advertising and page configuration."
+    }
+  }
+}
