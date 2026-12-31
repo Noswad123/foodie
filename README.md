@@ -21,6 +21,7 @@ microservice is planned.
 | Understand source ownership | [Architecture](docs/architecture/index.md) |
 | Run locally, manage state, recover safely | [Operations](docs/operations/index.md) |
 | Develop with HMR, build and promote a release | [Developer workflow](docs/operations/developer-workflow.md) |
+| Review CI checks and enable protected manual promotion | [CI/CD operations](docs/operations/ci-cd.md) |
 | Review original release and guarded cutover | [Identity rollout](docs/operations/identity-rollout.md) |
 | Review rebranding and launch gates | [Plans](docs/plans/index.md) |
 | See consolidation provenance | [Changelog](docs/changelog/index.md) |

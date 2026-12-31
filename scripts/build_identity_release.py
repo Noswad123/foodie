@@ -318,7 +318,7 @@ def build(root=REPO_ROOT):
             subprocess.run(["docker", "pull", "--platform", "linux/amd64", node], check=True)
         command = ["docker", "run", "--detach", "--name", name, "--label", "io.foodie.build-run=" + name,
                    "--platform", "linux/amd64", "--user", f"{os.getuid()}:{os.getgid()}",
-                   "--memory", "4g", "--memory-swap", "6g", "--cpus", "4",
+                   "--memory", "4g", "--memory-swap", "6g", "--cpus", str(min(4, os.cpu_count() or 1)),
                    "--mount", f"type=bind,src={run},dst=/build",
                    "--mount", f"type=bind,src={run / 'tmp'},dst=/tmp",
                    "--mount", f"type=bind,src={packages},dst=/cache",

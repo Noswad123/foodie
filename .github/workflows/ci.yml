@@ -1,0 +1,78 @@
+name: Foodie CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foodie-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: Offline checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disk-backed job storage
+        run: python3 -B scripts/ci_foodie.py prepare
+      - name: Test tooling, source contracts, and secret fixtures
+        run: python3 -B scripts/ci_foodie.py checks
+      - name: Clean owned job storage
+        if: always() && env.FOODIE_CI_ROOT != ''
+        run: python3 -B scripts/ci_foodie.py cleanup
+
+  identity:
+    name: Identity build
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disk-backed job storage
+        run: python3 -B scripts/ci_foodie.py prepare
+      - name: Test all frontend code, compare types, build and package once
+        run: python3 -B scripts/ci_foodie.py build
+      - name: Retain review evidence, including bounded failure logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: foodie-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.FOODIE_CI_ROOT }}/state/releases/identity-*/manifest.json
+            ${{ env.FOODIE_CI_ROOT }}/state/releases/identity-*/typecheck-comparison.json
+            ${{ env.FOODIE_CI_ROOT }}/state/releases/identity-*/*.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Retain immutable main release for manual promotion
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: foodie-identity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.FOODIE_CI_ROOT }}/artifact/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Clean owned job storage
+        if: always() && env.FOODIE_CI_ROOT != ''
+        run: python3 -B scripts/ci_foodie.py cleanup

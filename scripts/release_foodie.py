@@ -2,7 +2,8 @@
 """Build/package UI releases, or deploy a verified handoff through gcloud/IAP.
 
 Deploy defaults to upload + read-only VM preflight. Production changes require
-both --apply and --confirm-off-vm-backup. This file alone can run on the SDK
+both --apply and --confirm-off-vm-backup. --ci-safe-output keeps private rollout
+output/journals off shared CI logs. This file alone can run on the SDK
 workstation: build modules are imported only for build/package commands.
 """
 
@@ -77,7 +78,11 @@ except BaseException:
     raise
 upload.unlink()
 command = ["sudo", "/usr/bin/python3", str(release / "rollout.py"), "--release-dir", str(release)]
-subprocess.run(command + ["--check"], check=True)
+# Historical packaged rollout scripts may print private audits. Suppress at the
+# subprocess boundary, not by trying to redact known strings in their output.
+private_output = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL} if p.get("ci_safe_output") else {}
+subprocess.run(command + ["--check"], check=True, **private_output)
+print("Preflight passed.", flush=True)
 if not p["apply"]:
     print("Preflight only. Production was not changed. Private extracted payload retained for apply.")
 else:
@@ -88,9 +93,12 @@ else:
         subprocess.run(["sudo", "systemd-run", "--unit=" + unit, "--wait",
                         "--property=Type=exec", "--property=After=docker.service",
                         "--property=Requires=docker.service", "--property=TimeoutStopSec=600",
-                        *command[1:], "--apply", "--confirm-off-vm-backup"], check=True)
+                        *command[1:], "--apply", "--confirm-off-vm-backup"], check=True, **private_output)
     finally:
-        subprocess.run(["sudo", "journalctl", "--unit=" + unit, "--no-pager", "--lines=80"], check=True)
+        if p.get("ci_safe_output"):
+            print("Private rollout output retained on VM. Inspect the reported service journal before retrying.", flush=True)
+        else:
+            subprocess.run(["sudo", "journalctl", "--unit=" + unit, "--no-pager", "--lines=80"], check=True)
 '''
 
 
@@ -113,7 +121,7 @@ def verify_archive(archive, expected):
     return match[1]
 
 
-def deploy(archive, expected, apply=False, confirmed=False):
+def deploy(archive, expected, apply=False, confirmed=False, ci_safe_output=False):
     if apply != confirmed:
         raise ValueError("Production apply requires both --apply and --confirm-off-vm-backup")
     release_id = verify_archive(archive, expected)
@@ -123,7 +131,7 @@ def deploy(archive, expected, apply=False, confirmed=False):
     upload = "foodie-upload-" + token + ".tar.gz"
     unit = "foodie-identity-" + token
     parameters = {"upload": upload, "sha256": expected, "release_id": release_id,
-                  "apply": apply, "unit": unit}
+                  "apply": apply, "unit": unit, "ci_safe_output": ci_safe_output}
     script = REMOTE.replace("PARAMETERS", repr(json.dumps(parameters)))
     remote_command = "umask 077; exec /usr/bin/python3 -c " + shlex.quote(script)
     print("Target: jamallin / us-east1-b / foodie; release: " + release_id, flush=True)
@@ -144,6 +152,8 @@ def main(argv=None):
     deploy_parser.add_argument("--sha256", required=True, help="Trusted hash printed by packaging")
     deploy_parser.add_argument("--apply", action="store_true")
     deploy_parser.add_argument("--confirm-off-vm-backup", action="store_true")
+    deploy_parser.add_argument("--ci-safe-output", action="store_true",
+                              help="Suppress remote preflight/rollout output and do not print private journals")
     status_parser = commands.add_parser("status", help="Read a previously reported rollout service journal")
     status_parser.add_argument("--unit", required=True)
     args = parser.parse_args(argv)
@@ -157,7 +167,7 @@ def main(argv=None):
                 release = args.release
             package(release)
         elif args.command == "deploy":
-            deploy(args.archive, args.sha256, args.apply, args.confirm_off_vm_backup)
+            deploy(args.archive, args.sha256, args.apply, args.confirm_off_vm_backup, args.ci_safe_output)
         else:
             if not re.fullmatch(r"foodie-identity-[0-9a-f]{32}", args.unit):
                 raise ValueError("Use the exact rollout service name printed by deploy")

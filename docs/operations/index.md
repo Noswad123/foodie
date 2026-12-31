@@ -2,6 +2,8 @@
 
 - [Developer and release workflow](developer-workflow.md): isolated Docker HMR,
   ordinary `client/` source, off-VM build/package, SDK-laptop promotion and guarded rollback.
+- [CI and manual production promotion](ci-cd.md): implemented workflow source,
+  external activation gates, immutable artifacts and protected OIDC/IAP deployment.
 - [Deployment boundaries and local execution](deployment.md): explicit Compose
   selection, volume identity, cloud bootstrap and tunnel access.
 - [Private state and backups](private-state.md): external paths, helper interfaces,

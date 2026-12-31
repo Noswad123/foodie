@@ -1,0 +1,117 @@
+name: Deploy Foodie
+run-name: Deploy Foodie CI run ${{ inputs.run_id }}
+
+# Never deploy on push/workflow_run. Select an already successful main artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful push-to-main Foodie CI run ID (not a commit or release ID)
+        required: true
+        type: string
+      confirm_off_vm_backup:
+        description: A fresh backup of the current cloud app is downloaded off the VM
+        required: true
+        default: false
+        type: boolean
+      confirm_edits_paused:
+        description: Recipe and settings edits are paused for this approved rollout
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+# Do not cancel an active cutover. A remote systemd rollout can outlive the runner.
+concurrency:
+  group: foodie-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  source:
+    name: Validate selected CI run
+    if: >-
+      github.ref == 'refs/heads/main' && vars.FOODIE_DEPLOY_ENABLED == 'true' &&
+      inputs.confirm_off_vm_backup && inputs.confirm_edits_paused
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run_id: ${{ steps.source.outputs.run_id }}
+      run_attempt: ${{ steps.source.outputs.run_attempt }}
+      source_sha: ${{ steps.source.outputs.source_sha }}
+      artifact_name: ${{ steps.source.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Require a successful CI push on main in this repository
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.run_id }}
+        run: python3 -B scripts/ci_foodie.py source-run "$SOURCE_RUN_ID"
+
+  production:
+    name: Approve and deploy immutable artifact
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    # Required reviewers and main-only deployment restrictions must be configured
+    # in GitHub before setting the repository opt-in variable above.
+    environment:
+      name: production
+      url: https://foodie.jamal-dawson.com
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_RUN_ID: ${{ needs.source.outputs.run_id }}
+      SOURCE_RUN_ATTEMPT: ${{ needs.source.outputs.run_attempt }}
+      SOURCE_SHA: ${{ needs.source.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disk-backed job storage
+        run: python3 -B scripts/ci_foodie.py prepare
+      - name: Download only the selected run's immutable handoff
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.source.outputs.run_id }}
+          name: ${{ needs.source.outputs.artifact_name }}
+          path: ${{ env.FOODIE_CI_ROOT }}/artifact/
+      - name: Verify provenance, identity, size, and outer checksum before cloud auth
+        id: artifact
+        run: python3 -B scripts/ci_foodie.py verify
+      - name: Authenticate with short-lived Google Cloud OIDC credentials
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          project_id: jamallin
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+      - name: Preflight and explicitly apply through IAP
+        env:
+          ARCHIVE: ${{ steps.artifact.outputs.archive }}
+          HANDOFF_SHA256: ${{ steps.artifact.outputs.sha256 }}
+          CLOUDSDK_CORE_DISABLE_PROMPTS: '1'
+        run: >-
+          python3 -B scripts/release_foodie.py deploy
+          --archive "$ARCHIVE" --sha256 "$HANDOFF_SHA256"
+          --apply --confirm-off-vm-backup --ci-safe-output
+      - name: Clean owned job storage
+        if: always() && env.FOODIE_CI_ROOT != ''
+        run: python3 -B scripts/ci_foodie.py cleanup

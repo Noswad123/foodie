@@ -241,15 +241,16 @@ commit from the push; repair history only with explicit approval. See the
   and database migrations are outside this workflow; do not assume image rollback
   reverses migrations. Preserve verified backups and seek manual recovery if needed.
 
-### Future CI phase — not configured
+### CI source implemented — external activation pending
 
-The ordinary source files are published in the parent repository. A future
-parent GitHub workflow should use a normal checkout (no submodules),
-invoke the same build script, retain the archive plus trusted SHA,
-and promote that **same CI-built artifact** through a manually approved production
-environment. Use least-privilege OIDC/IAP, not JSON service-account keys. No CI
-auto-deploy or cloud-auth changes are configured or authorized by this guide.
-Archived `upstream/mealie/.github` files are reference, not active CI.
+Parent workflows now implement PR/main checks and identity builds, plus manual
+promotion of the **same successful main-push CI artifact**, without rebuilding.
+This source/configuration is not yet an activated, validated production path.
+See [CI/CD operations](ci-cd.md) for artifact retention, inherited typecheck gates,
+external production reviewer/main restrictions, least-privilege OIDC/IAP setup,
+read-only access validation and the repository opt-in gate. No automatic deploy,
+IAM changes or production execution are authorized by this guide. Archived
+`upstream/mealie/.github` files remain reference, not active parent CI.
 
 ## Related files
 
